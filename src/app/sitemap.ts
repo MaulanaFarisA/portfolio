@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(isPublishable)
     .map((project) => `/work/${project.slug}`);
 
-  const routes = ["/", "/work", ...caseStudies, "/about", "/stack", "/contact"];
+  const routes = ["/", "/work", ...caseStudies, "/about", "/stack", "/play", "/contact"];
 
   return routes.map((route) => ({
     url: `${BASE_URL}${route}`,

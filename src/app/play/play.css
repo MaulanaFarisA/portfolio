@@ -57,6 +57,12 @@
 .play section{padding:56px 0;}
 .play > section:first-child{padding-top:var(--space-6);}
 .play > section:last-child{padding-bottom:var(--space-20);}
+/* The deck section is the page's subject, so its top padding is halved and the
+   header gaps are tightened: the goal is DRAW visible without scrolling on a
+   900px-tall viewport. Measured before: DRAW at y=747 on a 900px viewport. */
+.play > #deckSection{padding-top:24px;}
+.play > #deckSection .lede{margin-bottom:14px;}
+.play > #deckSection .rule{margin-bottom:14px;}
 /* The page title here uses the pixel font, which has tall glyphs; keep it
    close to the kicker instead of the sandbox's 52px display size. */
 .play .pixel-title{font-size:clamp(2rem, 4vw, 2.75rem); line-height:1.05; margin:0 0 8px;}
@@ -155,8 +161,11 @@
   text-shadow:0 1px 4px rgba(0,0,0,.95);
 }
 .play #deckSection .wrap{max-width:1440px;}
+/* The stage only needs to clear the card (322px at 230px wide) plus the droop
+   the fan adds below it. It was clamp(330px, 46vw, 460px), which left 138px of
+   dead space above the controls at 1440 and pushed DRAW below the fold. */
 .play .deck-stage{
-  position:relative; width:100%; max-width:min(1200px, 96vw); height:clamp(330px, 46vw, 460px); margin:0 auto 18px;
+  position:relative; width:100%; max-width:min(1200px, 96vw); height:clamp(330px, 30vw, 340px); margin:0 auto 18px;
   perspective:1400px; overflow:visible;
 }
 .play .deck-stage .card{

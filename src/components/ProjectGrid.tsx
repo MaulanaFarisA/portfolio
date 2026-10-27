@@ -9,9 +9,14 @@ interface ProjectGridProps {
  * ProjectGrid (§5.4) — grid behaviour by project count:
  *
  *   0   → single empty-state card with the empty-work message
- *   1–2 → full-width featured cards
- *   3–4 → 2x2 grid; an odd last card spans the full row (no stretched orphan)
+ *   1   → one full-width featured card
+ *   2–4 → 2x2 grid; an odd last card spans the full row (no stretched orphan)
  *   5+  → one featured row + remainder list
+ *
+ * Two projects deliberately use the 2x2 grid rather than `--featured`: the featured
+ * branch is a single full-width column, which measured 1736px of grid for two projects
+ * against 494px in two columns at 1440x900 (`.project-card__thumb` is 16/10, so a
+ * 1144px card is ~858px tall). For two items `odd` is false, so no span is emitted.
  */
 export function ProjectGrid({ projects }: ProjectGridProps) {
   if (projects.length === 0) {
@@ -24,7 +29,7 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
     );
   }
 
-  if (projects.length <= 2) {
+  if (projects.length === 1) {
     return (
       <div className="project-grid project-grid--featured" data-testid="project-grid">
         {projects.map((project) => (

@@ -37,8 +37,15 @@ const roles = [
   { label: "Fun", icon: "M2 2h4v1H2zM1 3h6v2H1zM2 5h4v1H2zM3 3h1v1H3zM5 3h1v1H5z" },
 ] as const;
 
+/* Explicit allow-list, not the `featured` flag: Buku Tahu stays featured for /work,
+   and flipping that flag would also move it down the /work order. */
+const HOME_SLUGS = ["apecx-2026", "malpres-2025"] as const;
+
 export default function Home() {
-  const featured = projects.filter((project) => project.featured);
+  const homeProjects = HOME_SLUGS.flatMap((slug) => {
+    const match = projects.find((project) => project.slug === slug);
+    return match ? [match] : [];
+  });
 
   return (
     <div className="home">
@@ -122,7 +129,7 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── Featured work (§5.4 counts 1–2 → full-width featured) ───── */}
+      {/* ── Selected work: an explicit two-project allow-list (see HOME_SLUGS) ── */}
       <section className="home-work" aria-labelledby="home-work-title">
         <div className="home-section-head">
           <h2 id="home-work-title" className="home-section-title">
@@ -132,7 +139,82 @@ export default function Home() {
             All projects →
           </Link>
         </div>
-        <ProjectGrid projects={featured} />
+        <ProjectGrid projects={homeProjects} />
+      </section>
+
+      {/* Routes to the rest of the site. An editorial index, not a card grid:
+          the home page already presents projects as cards directly above, so a
+          second grid of tiles read as competing chrome and gave five unequal
+          destinations identical visual weight. Each row states what the page
+          actually contains, which is what a visitor needs to choose. */}
+      <section className="home-explore" aria-labelledby="home-explore-title">
+        <div className="home-section-head">
+          <h2 id="home-explore-title" className="home-section-title">
+            Elsewhere
+          </h2>
+        </div>
+        <ul className="home-explore__list">
+          <li>
+            <Link href="/work" prefetch={false} className="explore-row">
+              <span className="explore-row__name">Work</span>
+              <span className="explore-row__note">
+                Four shipped projects, in full — the APECX 2026 platform, the
+                Jemparingan scoring system, Buku Tahu and A Star Shop.
+              </span>
+              <span className="explore-row__go" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/play" prefetch={false} className="explore-row">
+              <span className="explore-row__name">Play</span>
+              <span className="explore-row__note">
+                A deck of fourteen cards — draw one at a time and read the parts
+                of my life that don&rsquo;t fit in a repo.
+              </span>
+              <span className="explore-row__go" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/stack" prefetch={false} className="explore-row">
+              <span className="explore-row__name">Stack</span>
+              <span className="explore-row__note">
+                The tools I actually reach for, grouped by language, framework,
+                tool and infrastructure — with honest proficiency levels.
+              </span>
+              <span className="explore-row__go" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/about" prefetch={false} className="explore-row">
+              <span className="explore-row__name">About</span>
+              <span className="explore-row__note">
+                The longer version: how I got here, what I study, and the teams
+                I lead alongside the code.
+              </span>
+              <span className="explore-row__go" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/contact" prefetch={false} className="explore-row">
+              <span className="explore-row__name">Contact</span>
+              <span className="explore-row__note">
+                Open to internships in software engineering, web development and
+                cybersecurity. Email is the fastest way to reach me.
+              </span>
+              <span className="explore-row__go" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </li>
+        </ul>
       </section>
 
       {/* ── Bio (§6.5 placeholder copy slot) ────────────────────────── */}

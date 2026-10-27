@@ -586,6 +586,26 @@ export function PlayDeck() {
       drawBtn!.hidden = false;
       deckHint!.hidden = false;
       deckStage!.style.marginBottom = "";
+
+      /* Restore the mount state, mirroring onResize(). Without this, deal then
+         reset on a phone leaves `is-carousel` on and carouselNav visible over an
+         undealt pile. */
+      carouselIdx = 0;
+      if (isCarousel()) {
+        layoutCarousel(0);
+        updateCarouselDots();
+      } else {
+        deckStage!.classList.remove("is-carousel", "is-dragging");
+        carouselNav!.hidden = true;
+      }
+
+      /* layoutCarousel() writes --car-op itself (line 449) and play.css applies
+         `opacity: var(--car-op, 1)`, so this MUST run after it: clearing first
+         would be overwritten back to 0.55. */
+      deckCards.forEach((el) => {
+        el.style.removeProperty("--car-op");
+        el.style.removeProperty("--fan-scale");
+      });
     }
 
     /* ---------- spotlight (legendary) ---------- */
@@ -726,6 +746,18 @@ export function PlayDeck() {
       }
     }
     updateMeter();
+
+    /* `is-carousel` is otherwise only added inside layoutCarousel()/deal(), so a
+       cold phone load rendered the 150px fallback from play.css. This sits after
+       the carousel declarations and before the query-param block so ?autodeal
+       and ?focus still win. Do not hoist it above `let carouselIdx`.
+       layoutCarousel() also writes --car-op, which play.css turns into opacity;
+       the undealt pile must be fully opaque, so clear it exactly as reset() does. */
+    if (isCarousel()) {
+      layoutCarousel(carouselIdx);
+      updateCarouselDots();
+      deckCards.forEach((el) => el.style.removeProperty("--car-op"));
+    }
 
     /* test affordances (mirrors the approved sandbox):
        ?autodeal=1 deals on load; ?focus=<cardId> deals + focuses + flips

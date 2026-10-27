@@ -142,75 +142,189 @@ export default function Home() {
         <ProjectGrid projects={homeProjects} />
       </section>
 
-      {/* Routes to the rest of the site. An editorial index, not a card grid:
-          the home page already presents projects as cards directly above, so a
-          second grid of tiles read as competing chrome and gave five unequal
-          destinations identical visual weight. Each row states what the page
-          actually contains, which is what a visitor needs to choose. */}
+      {/* Routes to the rest of the site, as a hand of five cards. The home page
+          already presents projects as cards directly above, so this section earns
+          its weight by previewing what each destination actually contains. */}
       <section className="home-explore" aria-labelledby="home-explore-title">
         <div className="home-section-head">
           <h2 id="home-explore-title" className="home-section-title">
-            Elsewhere
+            Pick a card
           </h2>
         </div>
-        <ul className="home-explore__list">
-          <li>
-            <Link href="/work" prefetch={false} className="explore-row">
-              <span className="explore-row__name">Work</span>
-              <span className="explore-row__note">
-                Four shipped projects, in full — the APECX 2026 platform, the
-                Jemparingan scoring system, Buku Tahu and A Star Shop.
+        <p className="home-explore__sub">Five ways in. Pick one.</p>
+        <ul className="hand">
+          <li className="hand__slot">
+            <Link href="/work" prefetch={false} className="hand-card">
+              <span className="hand-card__top">
+                <span className="hand-card__name">Work</span>
+                <span className="hand-card__go" aria-hidden="true">
+                  &rarr;
+                </span>
               </span>
-              <span className="explore-row__go" aria-hidden="true">
-                &rarr;
+              <span className="hand-card__art">
+                <span className="hand-work">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hand-work__plate" src="/work/astar.jpg" alt="A Star Shop storefront" width={104} height={66} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hand-work__plate" src="/work/buku-tahu.jpg" alt="Buku Tahu bookkeeping app" width={104} height={66} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hand-work__plate" src="/work/malpres.jpg" alt="MALPRES 2025 site" width={104} height={66} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="hand-work__plate" src="/work/apecx-cover.jpg" alt="APECX 2026 platform" width={104} height={66} loading="lazy" decoding="async" />
+                  <span className="hand-work__tag">
+                    4 <i>projects</i>
+                  </span>
+                </span>
               </span>
-            </Link>
-          </li>
-          <li>
-            <Link href="/play" prefetch={false} className="explore-row">
-              <span className="explore-row__name">Play</span>
-              <span className="explore-row__note">
-                A deck of fourteen cards — draw one at a time and read the parts
-                of my life that don&rsquo;t fit in a repo.
-              </span>
-              <span className="explore-row__go" aria-hidden="true">
-                &rarr;
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link href="/stack" prefetch={false} className="explore-row">
-              <span className="explore-row__name">Stack</span>
-              <span className="explore-row__note">
-                The tools I actually reach for, grouped by language, framework,
-                tool and infrastructure — with honest proficiency levels.
-              </span>
-              <span className="explore-row__go" aria-hidden="true">
-                &rarr;
+              <span className="hand-card__foot">
+                <span className="hand-card__hint">4 projects</span>
               </span>
             </Link>
           </li>
-          <li>
-            <Link href="/about" prefetch={false} className="explore-row">
-              <span className="explore-row__name">About</span>
-              <span className="explore-row__note">
-                The longer version: how I got here, what I study, and the teams
-                I lead alongside the code.
+
+          <li className="hand__slot">
+            <Link href="/play" prefetch={false} className="hand-card">
+              <span className="hand-card__top">
+                <span className="hand-card__name">Play</span>
+                <span className="hand-card__go" aria-hidden="true">
+                  &rarr;
+                </span>
               </span>
-              <span className="explore-row__go" aria-hidden="true">
-                &rarr;
+              <span className="hand-card__art">
+                <span className="hand-play">
+                  <span className="hand-play__vail">Unveil my story</span>
+                  <span className="hand-play__deck">
+                    <span className="hand-play__card">
+                      <span className="hand-play__rank">07</span>
+                      <span className="hand-play__pip">&#9829;</span>
+                    </span>
+                    <span className="hand-play__card">
+                      <span className="hand-play__rank">03</span>
+                      <span className="hand-play__pip">&#9830;</span>
+                    </span>
+                    <span className="hand-play__card">
+                      <span className="hand-play__rank">11</span>
+                      <span className="hand-play__pip">&#9827;</span>
+                    </span>
+                    <span className="hand-play__card hand-play__card--top">
+                      <span className="hand-play__rank">01</span>
+                      <span className="hand-play__pip">&#9824;</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span className="hand-card__foot">
+                <span className="hand-card__hint">14 cards</span>
               </span>
             </Link>
           </li>
-          <li>
-            <Link href="/contact" prefetch={false} className="explore-row">
-              <span className="explore-row__name">Contact</span>
-              <span className="explore-row__note">
-                Open to internships in software engineering, web development and
-                cybersecurity. Email is the fastest way to reach me.
+
+          <li className="hand__slot">
+            <Link href="/stack" prefetch={false} className="hand-card">
+              <span className="hand-card__top">
+                <span className="hand-card__name">Stack</span>
+                <span className="hand-card__go" aria-hidden="true">
+                  &rarr;
+                </span>
               </span>
-              <span className="explore-row__go" aria-hidden="true">
-                &rarr;
+              <span className="hand-card__art">
+                <span className="hand-stack">
+                  <span className="hand-stack__bar">
+                    <span className="hand-stack__dot hand-stack__dot--r" />
+                    <span className="hand-stack__dot hand-stack__dot--a" />
+                    <span className="hand-stack__dot hand-stack__dot--g" />
+                  </span>
+                  <span className="hand-stack__rows">
+                    <span className="hand-stack__row">
+                      <span className="hand-stack__row-dot" />
+                      <span className="hand-stack__row-name">TypeScript</span>
+                      <span className="hand-stack__row-score">90</span>
+                    </span>
+                    <span className="hand-stack__row">
+                      <span className="hand-stack__row-dot" />
+                      <span className="hand-stack__row-name">React</span>
+                      <span className="hand-stack__row-score">88</span>
+                    </span>
+                    <span className="hand-stack__row">
+                      <span className="hand-stack__row-dot" />
+                      <span className="hand-stack__row-name">Postgres</span>
+                      <span className="hand-stack__row-score">74</span>
+                    </span>
+                    <span className="hand-stack__row">
+                      <span className="hand-stack__row-dot" />
+                      <span className="hand-stack__row-name">Docker</span>
+                      <span className="hand-stack__row-score">61</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span className="hand-card__foot">
+                <span className="hand-card__hint">16 tools</span>
+              </span>
+            </Link>
+          </li>
+
+          <li className="hand__slot">
+            <Link href="/about" prefetch={false} className="hand-card">
+              <span className="hand-card__top">
+                <span className="hand-card__name">About</span>
+                <span className="hand-card__go" aria-hidden="true">
+                  &rarr;
+                </span>
+              </span>
+              <span className="hand-card__art">
+                <span className="hand-about">
+                  <span className="hand-about__top">
+                    <span className="hand-about__pic">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/avatar.jpg" alt="Portrait of Maulana Faris Al Ghifari" width={46} height={46} loading="lazy" decoding="async" />
+                    </span>
+                    <span className="hand-about__meta">
+                      <span className="hand-about__name">Maulana Faris</span>
+                      <span className="hand-about__role">CS &middot; UGM</span>
+                    </span>
+                  </span>
+                  <span className="hand-about__stats">
+                    <span className="hand-about__stat">
+                      <b>4</b>
+                      <span>shipped</span>
+                    </span>
+                    <span className="hand-about__stat">
+                      <b>6</b>
+                      <span>led</span>
+                    </span>
+                    <span className="hand-about__stat">
+                      <b>13</b>
+                      <span>events</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span className="hand-card__foot">
+                <span className="hand-card__hint">Open profile</span>
+              </span>
+            </Link>
+          </li>
+
+          <li className="hand__slot">
+            <Link href="/contact" prefetch={false} className="hand-card">
+              <span className="hand-card__top">
+                <span className="hand-card__name">Contact</span>
+                <span className="hand-card__go" aria-hidden="true">
+                  &rarr;
+                </span>
+              </span>
+              <span className="hand-card__art">
+                <span className="hand-contact">
+                  <span className="hand-contact__top" />
+                  <span className="hand-contact__body">
+                    <span className="hand-contact__addr">maulfawriz&#64;gmail.com</span>
+                    <span className="hand-contact__btn">Send</span>
+                  </span>
+                </span>
+              </span>
+              <span className="hand-card__foot">
+                <span className="hand-card__hint">Say hi</span>
               </span>
             </Link>
           </li>

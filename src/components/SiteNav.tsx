@@ -58,6 +58,26 @@ export function SiteNav() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
 
+  // One effect keyed on [menuOpen]: every release path (route change, Escape,
+  // both link onClick) calls setMenuOpen(false), so cleanup covers them all.
+  // A second handler would restore twice. Not behind prefers-reduced-motion —
+  // this is a correctness fix, not motion.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (!menuOpen) return;
+
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    return () => {
+      // Restore verbatim; clearing to '' would discard another writer's value.
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+    };
+  }, [menuOpen]);
+
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => !prev);
   }, []);

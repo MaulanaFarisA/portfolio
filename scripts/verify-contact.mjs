@@ -212,7 +212,7 @@ try {
       return {
         exists: !!link,
         href: link?.href ?? null,
-        hasEmail: link?.href?.includes('maulfawriz@gmail.com') || link?.textContent?.includes('maulfawriz@gmail.com'),
+        hasEmail: link?.href?.includes('maulanafarisalghifari@gmail.com') || link?.textContent?.includes('maulanafarisalghifari@gmail.com'),
       };
     })()
   `);
@@ -256,7 +256,7 @@ try {
     // Check clipboard content
     const clipboardContent = await cdpEval(ws, `navigator.clipboard.readText()`);
     assert("clipboard-has-email",
-      clipboardContent && clipboardContent.includes("maulfawriz@gmail.com"),
+      clipboardContent && clipboardContent.includes("maulanafarisalghifari@gmail.com"),
       `clipboard="${clipboardContent}"`
     );
 

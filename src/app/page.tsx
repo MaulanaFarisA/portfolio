@@ -318,7 +318,7 @@ export default function Home() {
                 <span className="hand-contact">
                   <span className="hand-contact__top" />
                   <span className="hand-contact__body">
-                    <span className="hand-contact__addr">maulfawriz&#64;gmail.com</span>
+                    <span className="hand-contact__addr">maulanafarisalghifari&#64;gmail.com</span>
                     <span className="hand-contact__btn">Send</span>
                   </span>
                 </span>
@@ -347,7 +347,7 @@ export default function Home() {
         <h2 id="home-contact-title" className="home-section-title">
           Get in touch
         </h2>
-        <p className="home-bio__text">{"maulfawriz@gmail.com"}</p>
+        <p className="home-bio__text">{"maulanafarisalghifari@gmail.com"}</p>
         <Link href="/contact" prefetch={false} className="neo-pixel-btn">
           Contact
         </Link>

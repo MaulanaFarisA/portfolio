@@ -87,8 +87,8 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__links">
-        <a className="site-footer__link" href="mailto:maulfawriz@gmail.com">
-          {"maulfawriz@gmail.com"}
+        <a className="site-footer__link" href="mailto:maulanafarisalghifari@gmail.com">
+          {"maulanafarisalghifari@gmail.com"}
         </a>
 
         {SOCIAL_LINKS.map(({ href, label, icon }) => (

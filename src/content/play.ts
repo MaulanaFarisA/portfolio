@@ -502,19 +502,20 @@ export const STORY_ORDER = CARDS.slice().sort(
   (a, b) => parseInt(a.serial, 10) - parseInt(b.serial, 10),
 );
 
-/** Photo files for a story: <id>.jpg / <id>-2.jpg / <id>-3.jpg */
-export function storyPhotoFiles(id: string): string[] {
-  return [id + ".jpg", id + "-2.jpg", id + "-3.jpg"];
-}
-
 /**
- * Card-back artwork. Only these ids ship a dedicated portrait crop; every
- * other card renders its dithered back without a photo, so the deck never
- * fires a 404 for artwork that was never produced.
+ * Card-back artwork. `event` and `bakti` ship a dedicated portrait crop; the
+ * rest reuse their story photo, cropped by the browser through BACK_POS. Ids
+ * absent from this map keep the dithered back, so the deck never 404s.
  */
 export const CARD_PHOTO: Record<string, string> = {
   event: "/play/event-card.jpg",
   bakti: "/play/bakti-card.jpg",
+  kominfo: "/play/kominfo.jpg",
+  pionir: "/play/pionir.jpg",
+  gdgoc: "/play/gdgoc.jpg",
+  malaka: "/play/malaka.jpg",
+  external: "/play/external.jpg",
+  omahcyber: "/play/omahcyber.jpg",
 };
 
 export const STORY_CAPTIONS = ["Main", "Photo 2", "Photo 3"];

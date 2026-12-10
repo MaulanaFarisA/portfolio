@@ -110,8 +110,8 @@ export default function ContactPage() {
         <div className="contact-row">
           <span className="contact-label">EMAIL</span>
           <div className="contact-email-group">
-            <a className="contact-email" href="mailto:maulfawriz@gmail.com">
-              {"maulfawriz@gmail.com"}
+            <a className="contact-email" href="mailto:maulanafarisalghifari@gmail.com">
+              {"maulanafarisalghifari@gmail.com"}
             </a>
             <CopyEmailButton />
           </div>

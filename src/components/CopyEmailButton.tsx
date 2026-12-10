@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const CONTACT_EMAIL = "maulfawriz@gmail.com";
+const CONTACT_EMAIL = "maulanafarisalghifari@gmail.com";
 
 export function CopyEmailButton() {
   const [copied, setCopied] = useState(false);

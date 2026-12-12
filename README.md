@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/readme/hero.png" width="880" alt="MAULANA FARIS — AL GHIFARI · Computer Science · UGM · Open to internships" />
+  <img src="./assets/readme/hero.png" width="880" alt="MAULANA FARIS AL GHIFARI · Computer Science · UGM · Open to internships" />
 </div>
 
 <div align="center">
@@ -127,7 +127,5 @@ Instant, and it does **not** trigger a rebuild.
 **Open to internships in software engineering, web development, and cybersecurity.**
 
 [maulanafarisalghifari@gmail.com](mailto:maulanafarisalghifari@gmail.com) · [GitHub](https://github.com/MaulanaFarisA) · [LinkedIn](https://www.linkedin.com/in/maulanafaris)
-
-<sub>Built in Yogyakarta. Pixel by pixel.</sub>
 
 </div>

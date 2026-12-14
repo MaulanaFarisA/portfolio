@@ -351,6 +351,50 @@ body {
   outline-offset: 2px;
 }
 
+.site-nav__mark {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background-image: url("/brand/faris-night-32.png");
+  background-size: 32px 32px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="light"] .site-nav__mark {
+  background-image: url("/brand/faris-day-32.png");
+}
+
+.site-nav__mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/brand/faris-night-blink-32.png");
+  background-size: 32px 32px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  opacity: 0;
+  animation: brand-mark-blink 7s steps(1, end) infinite;
+}
+
+:root[data-theme="light"] .site-nav__mark::after {
+  background-image: url("/brand/faris-day-blink-32.png");
+}
+
+@keyframes brand-mark-blink {
+  0%, 94% { opacity: 0; }
+  95%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__mark::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Desktop link list */
 .site-nav__links {
   display: none;

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { PixelLogo } from './PixelLogo';
 import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
@@ -98,7 +97,7 @@ export function SiteNav() {
         <nav aria-label="Primary" className="site-nav__inner">
           {/* Brand */}
           <Link href="/" className="site-nav__brand" aria-label="Home">
-            <PixelLogo label="Logo" size={24} />
+            <span className="site-nav__mark" aria-hidden="true" />
           </Link>
 
           {/* Desktop links — prefetch={false}: the header sits above the fold on

@@ -3136,9 +3136,17 @@ body {
 }
 
 .home-hero__sprite {
-  display: inline-flex;
-  line-height: 0;
-  border: 1px solid var(--border-default);
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  background-image: url("/brand/faris-night-32.png");
+  background-size: 32px 32px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="light"] .home-hero__sprite {
+  background-image: url("/brand/faris-day-32.png");
 }
 
 .project-card--span {

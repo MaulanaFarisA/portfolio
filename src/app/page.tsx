@@ -57,19 +57,7 @@ export default function Home() {
         <HeroSceneMotion />
         <div className="home-hero__inner">
           <div className="home-hero__eyebrow">
-            <span className="home-hero__sprite" aria-hidden="true">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 16 16"
-                shapeRendering="crispEdges"
-                focusable="false"
-              >
-                <rect x="0" y="0" width="16" height="16" fill="var(--surface-sunken)" />
-                <rect x="2" y="2" width="12" height="12" fill="var(--accent-amber)" />
-                <rect x="6" y="6" width="4" height="4" fill="var(--surface-canvas)" />
-              </svg>
-            </span>
+            <span className="home-hero__sprite" aria-hidden="true" />
             <p className="home-hero__kicker">{"Web Developer"}</p>
           </div>
           <h1 id="home-hero-title" className="home-hero__title">

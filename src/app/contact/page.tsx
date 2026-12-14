@@ -144,7 +144,7 @@ export default function ContactPage() {
           <a
             className="neo-pixel-btn neo-pixel-btn--sm contact-resume"
             href="/resume.pdf"
-            download
+            download="CV_Maulana Faris Al Ghifari.pdf"
           >
             RESUME.PDF
           </a>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Divider } from "@/components/Divider";
 import { JsonLd, ogImage, personJsonLd } from "@/components/JsonLd";
 import { StatusBadge } from "@/components/StatusBadge";
-import { WindowCard } from "@/components/WindowCard";
 import { StoryPanel } from "@/components/StoryPanel";
 import { StoryPanelMotion } from "@/components/StoryPanelMotion";
 
@@ -78,56 +77,63 @@ export default function About() {
           <img src="/avatar.jpg" alt="Portrait of Maulana Faris Al Ghifari" />
         </div>
 
-        <WindowCard title="Bio" className="about-bio-card">
-          <h2 id="about-intro-title" className="about-bio-card__title">
-            {"Maulana Faris Al Ghifari"}
-          </h2>
-          <p className="about-bio__text" data-testid="about-bio">
-            I’m Faris. I study Computer Science at Universitas Gadjah Mada in
-            Yogyakarta. I joined OmahTI’s cybersecurity division in December 2024,
-            a few months into my first year. I’m still there.
-          </p>
-          <p className="about-bio__text">
+        <h2 id="about-intro-title" className="about-intro__name">
+          Maulana Faris Al Ghifari
+        </h2>
+        <p className="about-intro__text" data-testid="about-bio">
+          I’m Faris. I study Computer Science at Universitas Gadjah Mada in
+          Yogyakarta. I joined OmahTI’s cybersecurity division in December 2024,
+          a few months into my first year. I’m still there.
+        </p>
+      </section>
+
+      <div className="about-stories story-columns">
+        <section className="bio-story" aria-labelledby="about-community-title">
+          <h2 id="about-community-title">Learning with others</h2>
+          <p>
             As a junior, I trained with the team and competed in capture-the-flag
             events. Now I help teach the fundamentals to new members. I’ve also
             co-written two training modules for IndoCEISS, including a hands-on
             guide. Writing that guide meant slowing down and explaining steps
             I’d started taking for granted.
           </p>
-          <p className="about-bio__text">
+          <p>
             I’ve been part of OmahTI Academy twice. In 2025, I helped mentors
             and participants get from one session to the next. A year later, as
             Event Activation lead, I was on the steering committee figuring out
             how to fit the classes and mentors into five weeks for over 300 people.
           </p>
-          <p className="about-bio__text">
-            In May 2026, I connected our team’s Single-System Web App to Supabase
-            and set up the environment for our store’s APIs. A few months later,
-            I tried a different approach to storing data in TRACE. Each teammate
-            keeps their project contributions in a personal data store called a
-            Solid Pod and chooses who can see them.
-          </p>
-          <p className="about-bio__text">
-            My capstone at UGM’s RPLD/SENADA lab took me into health informatics.
-            We built 19 screens for the OpenIMIS Learning Sandbox, including
-            simulations of Mobile JKN and P-Care. I also wrote a Python tool
-            to flag unusual claims for review.
-          </p>
-          <p className="about-bio__text">
+          <p>
             In 2026, our Bakti BCA scholarship team worked with a tofu producer
             in Wirobrajan on a community service project. My part was the
             bookkeeping app, Buku Tahu. A board of tofu makes 169 pieces, and
             a pack holds ten. If someone buys a board and a few loose pieces,
             the owner can enter exactly that and let the app do the math.
           </p>
-          <p className="about-bio__text">
+        </section>
+        <section className="bio-story" aria-labelledby="about-projects-title">
+          <h2 id="about-projects-title">From coursework to Kulon Progo</h2>
+          <p>
+            In May 2026, I connected our team’s Single-System Web App to Supabase
+            and set up the environment for our store’s APIs. A few months later,
+            I tried a different approach to storing data in TRACE. Each teammate
+            keeps their project contributions in a personal data store called a
+            Solid Pod and chooses who can see them.
+          </p>
+          <p>
+            My capstone at UGM’s RPLD/SENADA lab took me into health informatics.
+            We built 19 screens for the OpenIMIS Learning Sandbox, including
+            simulations of Mobile JKN and P-Care. I also wrote a Python tool
+            to flag unusual claims for review.
+          </p>
+          <p>
             Today I’m interning with Kominfo and Dinas Pariwisata in Kulon Progo.
             I lead a team of six rebuilding the region’s tourism website and app.
             Right now, we’re looking at how people use the existing platform
             and working with both offices to decide what needs to change.
           </p>
-        </WindowCard>
-      </section>
+        </section>
+      </div>
 
       <Divider variant="dither" className="about-divider" />
 

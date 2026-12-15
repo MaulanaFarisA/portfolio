@@ -2166,46 +2166,66 @@ body {
   gap: var(--space-6);
 }
 
-.home-bio__text {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.home-bio__text p {
-  max-width: 72ch;
-  margin: 0;
-}
-
-.home-bio__text p + p {
-  margin-top: var(--space-4);
-}
-
-.home-bio .home-section-title,
-.home-bio__text,
-.home-bio .home-section-link,
-.home-contact .home-section-title,
-.home-contact .home-bio__text,
-.home-contact .neo-pixel-btn {
-  margin-left: auto;
-  margin-right: auto;
+.about-intro,
+.about-stories {
   width: 100%;
   max-width: 1240px;
-  padding-left: var(--space-4);
-  padding-right: var(--space-4);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
 }
 
 @media (min-width: 768px) {
-  .home-bio .home-section-title,
-  .home-bio__text,
-  .home-bio .home-section-link,
-  .home-contact .home-section-title,
-  .home-contact .home-bio__text,
-  .home-contact .neo-pixel-btn {
-    padding-left: var(--space-6);
-    padding-right: var(--space-6);
+  .about-intro,
+  .about-stories {
+    padding-inline: var(--space-6);
   }
+}
+
+.story-columns {
+  display: grid;
+  gap: var(--space-8) clamp(var(--space-6), 4vw, var(--space-16));
+}
+
+@media (min-width: 800px) {
+  .story-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bio-story {
+  border-top: 1px solid var(--border-default);
+  padding-top: var(--space-4);
+}
+
+.bio-story h2,
+.bio-story h3 {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.bio-story p,
+.about-intro__text,
+.home-contact__text {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.bio-story p + p {
+  margin-top: var(--space-4);
+}
+
+.home-bio .home-section-link,
+.home-contact .neo-pixel-btn {
+  align-self: flex-start;
+  max-width: 100%;
 }
 
 /* ---------- Home intro (W17): face + pitch + role badges ---------- */
@@ -2279,7 +2299,7 @@ body {
 .home-intro__role svg { flex: 0 0 auto; color: var(--accent-amber); }
 @media (max-width: 639px) {
   .home { gap: var(--space-10); }
-  .home > section:not(.home-hero) { padding-inline: 0; }
+  .home > section:not(.home-hero, .home-bio, .home-contact) { padding-inline: 0; }
   .home-intro__card { display: block; }
   .home-intro__avatar {
     float: left;
@@ -2295,7 +2315,6 @@ body {
     background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-canvas) 35%, transparent) 60%, transparent);
   }
   .home-hero__ctas .neo-pixel-btn { padding-inline: 12px; }
-  .home-contact .neo-pixel-btn { width: calc(100% - 2 * var(--space-4)); }
   .site-footer__links > a:first-child { width: 100%; justify-content: center; }
   .site-footer .site-footer__links { row-gap: var(--space-1); }
 }
@@ -3380,19 +3399,32 @@ body {
 
 .about-intro {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 var(--space-4);
+  grid-template-columns: clamp(4.5rem, 24vw, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
 }
 
-@media (min-width: 768px) {
+.about-intro__text {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
   .about-intro {
-    grid-template-columns: 240px 1fr;
-    align-items: start;
-    padding: 0 var(--space-6);
+    grid-template-rows: 1fr 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .about-avatar {
+    grid-row: 1 / span 2;
+  }
+
+  .about-intro__name {
+    align-self: end;
+  }
+
+  .about-intro__text {
+    grid-column: 2;
+    align-self: start;
   }
 }
 
@@ -3433,32 +3465,14 @@ body {
 }
 
 
-.about-bio-card__title {
-  margin: 0 0 var(--space-3);
-  font-family: var(--font-sans);
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text-primary);
-}
-
-.about-bio__text {
+.about-intro__name {
   margin: 0;
-  max-width: 70ch;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.about-bio__text + .about-bio__text { margin-top: var(--space-4); }
-
-.about-bio__note {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-wrap: balance;
 }
 
 .about-divider {
@@ -3576,15 +3590,11 @@ body {
 
 .stack-items {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 480px) {
-  .stack-items { grid-template-columns: repeat(2, 1fr); }
 }
 
 .stack-item {
@@ -3828,8 +3838,6 @@ body {
    (the gate requires CLS === 0). It only bounds cost. */
 
 .home-work,
-.home-bio,
-.home-contact,
 .about-skills,
 .about-timeline,
 .about-status,

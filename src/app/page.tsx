@@ -312,38 +312,44 @@ export default function Home() {
         <h2 id="home-bio-title" className="home-section-title">
           About
         </h2>
-        <div className="home-bio__text">
-          <p>
-            In my first semester at UGM, I joined OmahTI’s cybersecurity division.
-            I trained with the team and competed in capture-the-flag events.
-            These days, I’m one of the seniors helping new members get started.
-            I’ve also co-written two cybersecurity modules for IndoCEISS and
-            taught some of that material to students and working professionals.
-          </p>
-          <p>
-            I also lead Event Activation at OmahTI. My role looks a little
-            different at each of the 13 programs we’ve run. At JOINTS UGM,
-            I hosted sessions on stage. For our new members’ first project,
-            I worked with HR to bring 107 students together in 12 teams.
-          </p>
-          <p>
-            How do you show what each person actually did on a group project?
-            For one of my courses, I built TRACE. Teammates can share their work,
-            attach evidence and vouch for each other’s contributions. Each person
-            keeps their own records.
-          </p>
-          <p>
-            For my software engineering capstone, I had to learn how a hospital
-            claim works. My team and I built the OpenIMIS Learning Sandbox so
-            students could follow a simulated claim through the system and see
-            what happens behind each screen.
-          </p>
-          <p>
-            As a Bakti BCA scholarship recipient, I worked with a shop owner
-            in Wirobrajan on a community service project. The owner kept track
-            of sales and unpaid bills on paper and from memory. That’s how
-            Buku Tahu began.
-          </p>
+        <div className="story-columns">
+          <div className="bio-story">
+            <h3>Campus and community</h3>
+            <p>
+              In my first semester at UGM, I joined OmahTI’s cybersecurity division.
+              I trained with the team and competed in capture-the-flag events.
+              These days, I’m one of the seniors helping new members get started.
+              I’ve also co-written two cybersecurity modules for IndoCEISS and
+              taught some of that material to students and working professionals.
+            </p>
+            <p>
+              I also lead Event Activation at OmahTI. My role looks a little
+              different at each of the 13 programs we’ve run. At JOINTS UGM,
+              I hosted sessions on stage. For our new members’ first project,
+              I worked with HR to bring 107 students together in 12 teams.
+            </p>
+          </div>
+          <div className="bio-story">
+            <h3>What I’ve built</h3>
+            <p>
+              How do you show what each person actually did on a group project?
+              For one of my courses, I built TRACE. Teammates can share their work,
+              attach evidence and vouch for each other’s contributions. Each person
+              keeps their own records.
+            </p>
+            <p>
+              For my software engineering capstone, I had to learn how a hospital
+              claim works. My team and I built the OpenIMIS Learning Sandbox so
+              students could follow a simulated claim through the system and see
+              what happens behind each screen.
+            </p>
+            <p>
+              As a Bakti BCA scholarship recipient, I worked with a shop owner
+              in Wirobrajan on a community service project. The owner kept track
+              of sales and unpaid bills on paper and from memory. That’s how
+              Buku Tahu began.
+            </p>
+          </div>
         </div>
         <Link href="/about" prefetch={false} className="home-section-link">
           More about me →
@@ -355,7 +361,7 @@ export default function Home() {
         <h2 id="home-contact-title" className="home-section-title">
           Get in touch
         </h2>
-        <p className="home-bio__text">Have an internship in mind or a question about a project? I’d love to hear from you.</p>
+        <p className="home-contact__text">Have an internship in mind or a question about a project? I’d love to hear from you.</p>
         <Link href="/contact" prefetch={false} className="neo-pixel-btn">
           Contact me →
         </Link>

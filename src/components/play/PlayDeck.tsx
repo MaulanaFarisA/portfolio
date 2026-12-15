@@ -87,7 +87,8 @@ export function PlayDeck() {
       el.className = "card";
       el.dataset.id = card.id;
       el.dataset.tier = card.tier;
-      el.setAttribute("aria-label", card.name + " card, " + card.tier + ", click to flip");
+      el.setAttribute("aria-label", card.name + ", " + card.tier + " card");
+      el.setAttribute("aria-pressed", "false");
 
       const tcol = tierColor(card.tier);
       const ttl = tierTint(card.tier);
@@ -125,7 +126,7 @@ export function PlayDeck() {
                 '<span class="tier-badge">' + TIER_LABEL[card.tier] + "</span>" +
                 '<span class="serial">No. ' + card.serial + "/014</span>" +
               "</span>" +
-              '<span class="c-art">' + iconSvg + "</span>" +
+              '<span class="c-art">' + iconSvg + holoHtml + "</span>" +
               '<span class="' + nameCls + '">' + card.name + "</span>" +
               '<span class="c-sub">' + card.sub + "</span>" +
               '<span class="c-stats">' + statsHtml + "</span>" +
@@ -133,7 +134,6 @@ export function PlayDeck() {
                 '<span class="org">' + card.org + "</span>" +
                 '<span class="yr">MFA\u00B7' + card.ty + "</span>" +
               "</span>" +
-              holoHtml +
             "</span>" +
             '<span class="face back">' +
               '<span class="back-dither"></span>' +
@@ -177,9 +177,7 @@ export function PlayDeck() {
           else if (focusedCard === el) flipCard(el, ev);
           return;
         }
-        impact(ev, el, el.dataset.tier || "common");
-        el.classList.toggle("is-flipped");
-        if (el.classList.contains("is-flipped")) ensureBackPhoto(el);
+        flipCard(el, ev);
       });
 
       return el;
@@ -309,6 +307,7 @@ export function PlayDeck() {
     CARDS.forEach((card, i) => {
       const el = buildCard(card, true);
       el.dataset.deck = "1";
+      el.inert = true;
       el.classList.add("stacked");
       el.style.setProperty("--i", String(i));
       el.style.setProperty("--z", String(40 - i));
@@ -408,12 +407,7 @@ export function PlayDeck() {
       });
     }
 
-    /* ---------- phone carousel ("choose your character") ----------
-       Below 640px the fan is unreadable, so the deck becomes a one-card-at-a-
-       time picker: the active card sits centred and large, neighbours peek at
-       the edges, and a horizontal swipe or the arrow keys move through the
-       set. Desktop keeps the fan. */
-    /* phones only: tablets (>=481px) and desktop keep the original fan */
+    /* Phones show one card at a time with swipe and arrow-key navigation. */
     const CAROUSEL_MQ = "(max-width: 480px)";
     let carouselIdx = 0;
     let dragStartX = 0;
@@ -452,16 +446,22 @@ export function PlayDeck() {
     }
 
     function carouselGo(next: number) {
+      const moveFocus = deckStage!.contains(document.activeElement);
+      const moveDot = carDots?.contains(document.activeElement);
       carouselIdx = Math.max(0, Math.min(TOTAL_CARDS - 1, next));
       layoutCarousel(carouselIdx);
-      updateCarouselDots();
+      syncCarousel();
+      if (moveFocus) deckCards[carouselIdx].focus({ preventScroll: true });
+      if (moveDot) carDots?.querySelector<HTMLButtonElement>(".on")?.focus({ preventScroll: true });
     }
 
-    function updateCarouselDots() {
-      const dots = document.getElementById("carDots");
-      if (!dots) return;
-      dots.querySelectorAll(".car-dot").forEach((d, i) => {
+    function syncCarousel() {
+      const dealt = deckCards[0].classList.contains("dealt");
+      deckCards.forEach((card, i) => { card.inert = !dealt || i !== carouselIdx; });
+      carDots?.querySelectorAll<HTMLButtonElement>(".car-dot").forEach((d, i) => {
+        d.tabIndex = i === carouselIdx ? 0 : -1;
         d.classList.toggle("on", i === carouselIdx);
+        d.setAttribute("aria-current", String(i === carouselIdx));
       });
       const lbl = document.getElementById("carCount");
       if (lbl) lbl.textContent = carouselIdx + 1 + " / " + TOTAL_CARDS;
@@ -477,6 +477,7 @@ export function PlayDeck() {
     playRoot.appendChild(focusBackdrop);
     const focusClose = document.createElement("button");
     focusClose.type = "button";
+    focusClose.hidden = true;
     focusClose.className = "focus-close";
     focusClose.textContent = "X CLOSE";
     playRoot.appendChild(focusClose);
@@ -489,10 +490,12 @@ export function PlayDeck() {
       if (!focusedCard) return;
       const r = focusedCard.getBoundingClientRect();
       focusClose.style.left = Math.round(r.left + r.width / 2 - focusClose.offsetWidth / 2) + "px";
-      focusClose.style.top = Math.round(r.top - focusClose.offsetHeight - 8) + "px";
+      focusClose.style.top = Math.max(8, Math.round(r.top - focusClose.offsetHeight - 8)) + "px";
     }
     function focusCard(el: HTMLButtonElement) {
       focusedCard = el;
+      el.focus({ preventScroll: true });
+      focusClose.hidden = false;
       const cx = deckCenterX();
       deckCards.forEach((other) => {
         if (other === el) return;
@@ -502,48 +505,46 @@ export function PlayDeck() {
       });
       deckStage!.classList.add("fan-blurred");
       el.classList.add("focused");
+      el.addEventListener("transitionend", positionFocusClose, { once: true });
       focusBackdrop.classList.add("on");
       requestAnimationFrame(() => {
+        if (focusedCard !== el) return;
         focusClose.classList.add("on");
         positionFocusClose();
       });
     }
     function flipCard(el: HTMLButtonElement, ev: MouseEvent) {
       impact(ev, el, el.dataset.tier || "common");
-      el.classList.toggle("is-flipped");
-      if (el.classList.contains("is-flipped")) {
-        ensureBackPhoto(el);
-        if (!el.dataset.seen) {
-          el.dataset.seen = "1";
-          if (el.dataset.deck === "1") { collected++; updateMeter(); }
-        }
+      const flipped = el.classList.toggle("is-flipped");
+      el.setAttribute("aria-pressed", String(flipped));
+      if (!flipped) return;
+      ensureBackPhoto(el);
+      if (el.dataset.deck && !el.dataset.seen) {
+        el.dataset.seen = "1";
+        collected++;
+        updateMeter();
       }
     }
     function closeFocus() {
       if (!focusedCard) return;
       focusedCard.classList.remove("focused");
+      focusedCard.focus({ preventScroll: true });
       focusedCard = null;
       deckStage!.classList.remove("fan-blurred");
       deckCards.forEach((el) => el.style.removeProperty("--fx"));
       focusBackdrop.classList.remove("on");
       focusClose.classList.remove("on");
+      focusClose.hidden = true;
     }
 
     function deal() {
       if (deckStage!.querySelector(".card.dealt")) return;
       closeFocus();
       const carousel = isCarousel();
-      const step = carousel ? carouselStep() : fanStep();
+      const step = carousel ? 0 : fanStep();
+      if (carousel) layoutCarousel(carouselIdx);
       deckCards.forEach((el, i) => {
         if (carousel) {
-          const d = i - carouselIdx;
-          const abs = Math.abs(d);
-          el.style.setProperty("--tx", d * step + "px");
-          el.style.setProperty("--rot", (abs === 0 ? 0 : d > 0 ? 4 : -4) + "deg");
-          el.style.setProperty("--ty", (abs === 0 ? 0 : 14) + "px");
-          el.style.setProperty("--zi", String(60 - abs));
-          el.style.setProperty("--fan-scale", String(abs === 0 ? 1 : abs === 1 ? 0.8 : 0.66));
-          el.style.setProperty("--car-op", abs > 2 ? "0" : abs === 0 ? "1" : "0.55");
           el.style.transitionDelay = Math.min(i, 6) * 45 + "ms";
         } else {
           const g = fanGeometry(i, step);
@@ -554,19 +555,22 @@ export function PlayDeck() {
           el.style.transitionDelay = i * 90 + "ms";
           el.style.setProperty("--fdelay", i * 0.35 + "s");
         }
+        el.inert = false;
         el.classList.remove("stacked");
         el.classList.add("dealt");
-        if (!carousel) setTimeout(() => el.classList.add("float"), 900 + i * 90);
+        if (!carousel) {
+          setTimeout(() => {
+            if (el.classList.contains("dealt")) el.classList.add("float");
+          }, 900 + i * 90);
+        }
       });
-      if (carousel) {
-        deckStage!.classList.add("is-carousel");
-        updateCarouselDots();
-      }
+      if (carousel) syncCarousel();
       drawBtn!.hidden = true;
       deckHint!.hidden = true;
       resetBtn!.hidden = false;
       carouselNav!.hidden = !carousel;
       reserveFanDroop();
+      deckCards[carousel ? carouselIdx : 0].focus({ preventScroll: true });
     }
 
     function reset() {
@@ -577,6 +581,8 @@ export function PlayDeck() {
         el.classList.remove("dealt");
         el.classList.add("stacked");
         el.classList.remove("is-flipped");
+        el.inert = true;
+        el.setAttribute("aria-pressed", "false");
         delete el.dataset.seen;
         el.style.setProperty("--z", String(40 - i));
       });
@@ -584,6 +590,7 @@ export function PlayDeck() {
       updateMeter();
       resetBtn!.hidden = true;
       drawBtn!.hidden = false;
+      drawBtn!.focus({ preventScroll: true });
       deckHint!.hidden = false;
       deckStage!.style.marginBottom = "";
 
@@ -591,12 +598,12 @@ export function PlayDeck() {
          reset on a phone leaves `is-carousel` on and carouselNav visible over an
          undealt pile. */
       carouselIdx = 0;
+      carouselNav!.hidden = true;
       if (isCarousel()) {
         layoutCarousel(0);
-        updateCarouselDots();
+        syncCarousel();
       } else {
         deckStage!.classList.remove("is-carousel", "is-dragging");
-        carouselNav!.hidden = true;
       }
 
       /* layoutCarousel() writes --car-op itself (line 449) and play.css applies
@@ -610,11 +617,9 @@ export function PlayDeck() {
 
     /* ---------- spotlight (legendary) ---------- */
     const legendary = buildCard(CARDS[0], true);
-    legendary.style.width = "300px";
-    legendary.style.height = "420px";
     tiltWrap.appendChild(legendary);
 
-    const frontFace = legendary.querySelector(".face.front");
+    const frontFace = legendary.querySelector(".c-art");
     if (frontFace) {
       const foil = document.createElement("span");
       foil.className = "foil";
@@ -643,7 +648,15 @@ export function PlayDeck() {
 
     /* ---------- set grid ---------- */
     CARDS.forEach((card) => {
-      setGrid.appendChild(buildCard(card, true));
+      const item = document.createElement("div");
+      const read = document.createElement("button");
+      read.type = "button";
+      read.className = "read-story";
+      read.textContent = "Read story →";
+      read.setAttribute("aria-label", "Read story about " + card.name);
+      read.dataset.story = card.id;
+      item.append(buildCard(card, true), read);
+      setGrid.appendChild(item);
     });
 
     /* ---------- wiring ---------- */
@@ -699,30 +712,43 @@ export function PlayDeck() {
     deckStage.addEventListener("pointerleave", endDrag);
 
     function onKeydown(e: KeyboardEvent) {
-      if (e.key === "Escape" || e.key === "Esc") closeFocus();
-      if (!isCarousel() || focusedCard || e.defaultPrevented) return;
+      if (e.key === "Escape") closeFocus();
+      if (focusedCard && e.key === "Tab") {
+        e.preventDefault();
+        const next = document.activeElement === focusedCard ? focusClose : focusedCard;
+        next.focus({ preventScroll: true });
+        return;
+      }
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (!isCarousel() || focusedCard || carouselNav!.hidden || e.defaultPrevented) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const bounds = deckStage!.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); carouselGo(carouselIdx + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); carouselGo(carouselIdx - 1); }
+      e.preventDefault();
+      carouselGo(carouselIdx + (e.key === "ArrowRight" ? 1 : -1));
     }
     function onResize() {
       positionFocusClose();
-      if (focusedCard) return;
+      if (focusedCard && deckStage!.classList.contains("is-carousel") === isCarousel()) return;
+      closeFocus();
       const dealt = deckStage!.querySelector(".card.dealt");
-      if (!dealt) return;
-      /* crossing the 640px breakpoint swaps modes: drop the carousel class and
+      if (!dealt) {
+        deckStage!.classList.toggle("is-carousel", isCarousel());
+        return;
+      }
+      /* crossing the carousel breakpoint swaps modes: drop the carousel class and
          its per-card opacity before the fan geometry takes over again. */
       if (!isCarousel()) {
         deckStage!.classList.remove("is-carousel", "is-dragging");
         deckCards.forEach((el) => {
+          el.inert = false;
           el.style.removeProperty("--car-op");
           el.style.removeProperty("--fan-scale");
         });
         carouselNav!.hidden = true;
       } else {
         carouselNav!.hidden = false;
-        updateCarouselDots();
+        syncCarousel();
       }
       /* the droop reserve only applies to the fan; clear it before the
          carousel re-lays out, otherwise the leftover gap pushes the nav down */
@@ -731,10 +757,13 @@ export function PlayDeck() {
     }
     document.addEventListener("keydown", onKeydown);
     window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", positionFocusClose, { passive: true });
     drawBtn.addEventListener("click", deal);
     resetBtn.addEventListener("click", reset);
-    if (carPrev) carPrev.addEventListener("click", () => carouselGo(carouselIdx - 1));
-    if (carNext) carNext.addEventListener("click", () => carouselGo(carouselIdx + 1));
+    const prevCard = () => carouselGo(carouselIdx - 1);
+    const nextCard = () => carouselGo(carouselIdx + 1);
+    carPrev?.addEventListener("click", prevCard);
+    carNext?.addEventListener("click", nextCard);
 
     /* build the dot row once the total is known */
     if (carDots) {
@@ -757,7 +786,7 @@ export function PlayDeck() {
        the undealt pile must be fully opaque, so clear it exactly as reset() does. */
     if (isCarousel()) {
       layoutCarousel(carouselIdx);
-      updateCarouselDots();
+      syncCarousel();
       deckCards.forEach((el) => el.style.removeProperty("--car-op"));
     }
 
@@ -774,6 +803,7 @@ export function PlayDeck() {
       deal();
       const target = deckCards.find((el) => el.dataset.id === focusId);
       if (target) {
+        if (isCarousel()) carouselGo(deckCards.indexOf(target));
         focusCard(target);
         flipCard(target, { clientX: 0, clientY: 0 } as MouseEvent);
       }
@@ -782,6 +812,12 @@ export function PlayDeck() {
     return () => {
       document.removeEventListener("keydown", onKeydown);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", positionFocusClose);
+      drawBtn.removeEventListener("click", deal);
+      resetBtn.removeEventListener("click", reset);
+      carPrev?.removeEventListener("click", prevCard);
+      carNext?.removeEventListener("click", nextCard);
+      carDots?.replaceChildren();
       focusBackdrop.remove();
       focusClose.remove();
       deckStage.innerHTML = "";

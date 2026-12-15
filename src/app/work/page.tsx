@@ -8,11 +8,11 @@ import { projects } from "@/content/projects";
 /** §8.2 Work index meta — title/description/canonical/OG/og:locale. */
 export const metadata: Metadata = {
   title: "Work - Maulana Faris Al Ghifari",
-  description: "Computer Science student at UGM, building web products end-to-end.",
+  description: "Four web projects by Maulana Faris Al Ghifari, from bookkeeping for a tofu shop in Yogyakarta to an Asia-Pacific competition.",
   alternates: { canonical: "https://maulana.app/work" },
   openGraph: {
     title: "Work - Maulana Faris Al Ghifari",
-    description: "Computer Science student at UGM, building web products end-to-end.",
+    description: "Four web projects by Maulana Faris Al Ghifari, from bookkeeping for a tofu shop in Yogyakarta to an Asia-Pacific competition.",
     url: "https://maulana.app/work",
     locale: "en_US",
     type: "website",
@@ -43,7 +43,7 @@ export default function Work() {
       <StoryPanel
         scene="workbench"
         label="Inside the workshop"
-        caption="Every project starts here: one screen, one print of the machine that gets me there, and a desk that never stays tidy."
+        caption="My desk in Yogyakarta, with a print of my motorcycle keeping me company."
       />
     </div>
   );

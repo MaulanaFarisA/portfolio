@@ -17,6 +17,8 @@ export interface Project {
   link: string;
   /** Thumbnail source, `""` renders the placeholder tile. */
   image: string;
+  imageAlt: string;
+  archived?: boolean;
   overview: string;
   problem: string;
   /** Optional (§6.4 #3). */
@@ -27,7 +29,7 @@ export interface Project {
   outcome: string;
   /** Optional (§6.4 #8). */
   reflection: string;
-  /** Short one-line description shown on the card (§6.3). */
+  /** Short description shown on the card (§6.3). */
   description: string;
   /** Tags shown in the card tag row (§6.3). */
   tags: string[];
@@ -37,6 +39,34 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "buku-tahu",
+    title: "Buku Tahu",
+    role: "Web Developer, Bakti BCA Endurance Team",
+    year: "2026",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PWA", "Vitest"],
+    link: "https://umkm-tahu.vercel.app",
+    image: "/work/buku-tahu.jpg",
+    imageAlt: "Buku Tahu home screen with a preview of daily sales in rupiah.",
+    overview:
+      "A board of tofu makes 169 pieces. A pack holds ten. Those two numbers shaped the bookkeeping app I built for a shop in Wirobrajan, Yogyakarta.",
+    problem:
+      "The shop kept track of sales and unpaid bills on paper and from memory. Our Bakti BCA Endurance team started with a spreadsheet. The owner needed something easy to use on a phone, in Indonesian, throughout the day.",
+    constraints:
+      "I was the only developer. I had May and June 2026 to build the app alongside my university coursework.",
+    decision:
+      "I let the owner enter a sale in the same units customers order. The ledger handles the conversion, so the owner can record a board and a few loose pieces without stopping to do the arithmetic.",
+    solution:
+      "I built an installable Next.js app with a daily view of sales, expenses and profit. The owner can also check who still owes money. I used Supabase for sign-in and storage, and wrote Vitest tests for the calculations.",
+    outcome:
+      "The shop now uses Buku Tahu for its bookkeeping. UGM also covered our team’s wider community project, which included turning liquid tofu waste into organic fertilizer.",
+    reflection:
+      "Getting the units right mattered more to the daily routine than adding another feature. If I came back to this project, I’d start with saving transactions when the signal drops.",
+    description:
+      "I built a bookkeeping app for a tofu shop in Yogyakarta. It tracks sales by the board, pack or piece.",
+    tags: ["Next.js", "TypeScript", "Supabase"],
+    featured: true,
+  },
+  {
     slug: "apecx-2026",
     title: "APECX 2026 Web Platform",
     role: "IT Developer",
@@ -44,20 +74,21 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Docker", "Git"],
     link: "https://github.com/apecxugm/apecx2026",
     image: "/work/apecx-cover.jpg",
+    imageAlt: "APECX 2026 competition homepage with the headline Where Every Field Powers the Future.",
     overview:
-      "Core sections of the official web platform for APECX 2026, an Asia-Pacific competition organized by SPE UGM Student Chapter with 490+ registered teams. I built the About Us section, the responsive navbar, the sponsor CTA, and the competition archive gallery.",
+      "At APECX, a first-time competitor and a returning sponsor arrive at the same homepage with very different questions. I built the navigation for competitors and the invitation for sponsors.",
     problem:
-      "A competition platform has to present a lot of information (categories, timelines, sponsors, archives) without overwhelming first-time visitors, on any device, while the organizing team keeps shipping other sections in parallel.",
+      "SPE UGM’s Asia-Pacific competition had categories, deadlines and past editions to explore. On a phone, the navigation had to make room for all of them.",
     constraints: "",
     decision:
-      "Structured each section as a self-contained, responsive component so parallel PRs from the team couldn't collide: the navbar, About Us, sponsor CTA, and gallery could each ship and be reviewed on their own.",
+      "Several of us were building pages at once. I kept the navigation, About Us section, sponsor invitation and archive gallery in separate components so teammates could review each change independently.",
     solution:
-      "Next.js + TypeScript with a Docker-based local workflow and peer-reviewed PRs. I shipped the About Us section, the responsive navbar, the sponsor CTA, and the competition archive gallery, and resolved cross-branch merge conflicts during release crunch.",
+      "I built the responsive sections in Next.js and TypeScript. We used Docker for local development, reviewed each other’s pull requests and worked through merge conflicts as the release approached.",
     outcome:
-      "The platform supported APECX 2026 through its run with 490+ registered teams across the Asia-Pacific. The repo remains public at github.com/apecxugm/apecx2026.",
+      "The platform supported the 2026 competition, which drew more than 490 registered teams across the Asia-Pacific region.",
     reflection: "",
     description:
-      "Core sections of the APECX 2026 competition platform: About Us, navbar, sponsor CTA, and archive gallery, in a Next.js codebase.",
+      "I built the navigation, sponsor invitation and archive gallery for a competition with over 490 registered teams.",
     tags: ["Next.js", "TypeScript", "Docker"],
     featured: true,
   },
@@ -67,52 +98,26 @@ export const projects: Project[] = [
     role: "IT Developer",
     year: "2025",
     stack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
-    link: "https://malpres2025.vercel.app",
+    link: "",
     image: "/work/malpres.jpg",
+    archived: true,
+    imageAlt: "Archived homepage for Malam Apresiasi MIPA 2025 with the event countdown.",
     overview:
-      "MALPRES 2025 (Malam Apresiasi MIPA) is the Faculty of Mathematics and Natural Sciences UGM's annual appreciation night. The web platform handles ticketing, nominations and voting, the event gallery, and day-by-day activity rundowns for a faculty-wide audience across all MIPA study programs.",
+      "Before MALPRES, students needed to know what was happening each day. After the lights went down, they came back for photos. I built the two pages that served those moments.",
     problem:
-      "A faculty event with 10 nomination categories and 349 nominees needs one place where every study program can follow the rundown, vote, and revisit the night afterwards. Static posts scattered across Instagram cannot carry voting windows or a gallery that stays browsable.",
+      "Malam Apresiasi MIPA brought students from across the faculty together at Gelanggang Inovasi dan Kreativitas UGM. Finding a schedule or a photo meant looking through scattered social posts.",
     constraints:
-      "Built with the IT committee team; the voting window ran 27 October to 4 November 2025 ahead of the event on 18-19 November at Gelanggang Inovasi dan Kreativitas UGM; the audience is the whole faculty, most of them on phones.",
+      "Voting ran from 27 October to 4 November 2025, followed by the event on 18 and 19 November. Most visitors would be checking the site on their phones.",
     decision:
-      "Split the platform into focused pages so each job gets a dedicated surface: /kegiatan for the event rundown and day-by-day activities, /galeri for the moments, and separate flows for tickets and nominations. Keeping gallery and activity content on their own routes meant they could ship and be updated independently during the event week.",
+      "We gave the schedule and gallery their own URLs. A committee member could share a direct link to the rundown, and we could update the gallery independently of voting and ticketing.",
     solution:
-      "I built the /kegiatan activity pages and the /galeri gallery experience: the section layout, responsive grid, and the components that surface the night's moments and rundown. The platform runs on Next.js with the rest of the committee's modules (ticketing, nominations, voting).",
+      "I built the day-by-day activity layouts at /kegiatan and the responsive photo grid at /galeri. The rest of the IT committee handled ticketing, nominations and voting.",
     outcome:
-      "Live at malpres2025.vercel.app through the voting window and the event itself; the faculty community used it to follow the rundown, vote across 10 categories, and browse the gallery afterwards. Estimated 500-1000 attendees across the two nights.",
+      "Students used the site during voting and on both event days. The platform supported 349 nominees across ten categories.",
     reflection:
-      "Working inside a committee's codebase taught me to keep my pages self-contained: the gallery and activity pages had to stay stable while other modules changed daily during the voting window.",
-    description:
-      "Activity rundown and gallery pages for MALPRES 2025, FMIPA UGM's faculty appreciation night, live through voting and event week.",
+      "Working on an event site taught me to think about what a page is for after the event ends. The schedule had a deadline. The gallery had a much longer life.",
+    description: "I built the schedule and photo gallery for FMIPA UGM’s 2025 awards night.",
     tags: ["Next.js", "React", "Tailwind CSS"],
-    featured: true,
-  },
-  {
-    slug: "buku-tahu",
-    title: "Buku Tahu",
-    role: "Web Developer, Bakti BCA Endurance Team",
-    year: "2026",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PWA", "Vitest"],
-    link: "https://umkm-tahu.vercel.app",
-    image: "/work/buku-tahu.jpg",
-    overview:
-      "Buku Tahu is a bookkeeping web app for tofu SMEs in Yogyakarta, built as part of the Bakti BCA 2026 scholarship's Endurance Team community project. It tracks daily income, expenses, and unpaid receivables, and installs as a PWA so a shop owner can run it from a phone.",
-    problem:
-      "Tofu producers in Wirobrajan ran their books on paper and memory. The original Endurance Team prototype was a spreadsheet; the SMEs needed something they could actually operate daily from a phone, in Indonesian, without training.",
-    constraints:
-      "Built alongside a full course load within the scholarship timeline (May-June 2026); one developer; the domain model had to match how tofu is actually sold: boards, packs, and per-piece pricing (1 board = 169 pieces, 1 pack = 10 pieces).",
-    decision:
-      "Modeled the ledger around the tofu trade's real units (board/pack/piece) instead of generic inventory fields, and shipped it as an installable PWA with email auth rather than a native app: zero install friction, one codebase.",
-    solution:
-      "Next.js App Router + TypeScript with a Supabase (Postgres + Auth) backend. Screens: daily dashboard (revenue/expenses/profit), sales entry, expense entry, receivables, and business settings. Vitest covers the bookkeeping math; deployed on Vercel.",
-    outcome:
-      "Live in production at umkm-tahu.vercel.app and used by the tofu SME it was built for; the Endurance Team's broader community project was covered by UGM's official news.",
-    reflection:
-      "Shipping for one real business, not a rubric, changed how I scoped: the unit model and the simplest possible entry flow mattered more than features. Next I'd invest in offline write support so the app works even when the signal drops.",
-    description:
-      "A bookkeeping PWA for tofu SMEs: daily income, expenses, and receivables from a phone.",
-    tags: ["Next.js", "TypeScript", "Supabase"],
     featured: true,
   },
   {
@@ -123,20 +128,20 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Tailwind CSS", "Supabase", "Vercel"],
     link: "https://web-astar.vercel.app/",
     image: "/work/astar.jpg",
+    imageAlt: "A Star Shop clothing catalog showing prices in rupiah and stock availability.",
     overview:
-      "A Star Shop is a clothing storefront, live at web-astar.vercel.app. It presents an A*Star Collection of eight products across four categories (hoodies, tees, jackets, and pants) with IDR pricing, a cart, stock badges, and a product-detail modal, and it gates ordering behind a customer account.",
+      "I wanted someone looking at a hoodie to be able to check the price and quantity, then go straight back to comparing it with the jacket beside it.",
     problem:
-      "The storefront needs a browsable catalog with real stock states, and ordering needs to be tied to customer accounts.",
+      "The shop needed to connect each order to a customer account. Browsing the collection could happen before that.",
     constraints: "",
     decision:
-      "Keep browsing on a single-page catalog with a product-detail modal instead of separate product routes, and gate ordering behind an account: an out-of-stock card cannot be opened, and placing an order prompts sign-up or sign-in.",
+      "I put product details in a dialog so closing it returns shoppers to the same spot in the catalog. The site asks them to sign in when they place an order.",
     solution:
-      "A Next.js + React storefront styled with Tailwind CSS and backed by Supabase auth. The A*Star Collection grid shows category, IDR price, and stock badges (one product renders OUT OF STOCK); the product-detail modal shows the image, price, and available count. Registering captures name, phone, and address, and the cart tracks the shopper's picks.",
+      "I built the catalog and cart with React and Next.js, using Supabase for accounts. Stock labels show which items are sold out, and the detail view gives the available quantity.",
     outcome:
-      "Live at web-astar.vercel.app. Eight products across four categories (hoodies, tees, jackets, pants) with IDR pricing, cart, stock badges, and an account-gated order flow on Next.js + Supabase.",
+      "The live shop lists eight items across hoodies, T-shirts, jackets and pants, with prices in rupiah and an account-based ordering flow.",
     reflection: "",
-    description:
-      "An 8-product clothing storefront with cart, stock states, and account-gated ordering on Next.js + Supabase.",
+    description: "I built a clothing store where shoppers can browse, check stock and fill a cart before signing in.",
     tags: ["Next.js", "E-commerce", "Vercel"],
     featured: false,
   },

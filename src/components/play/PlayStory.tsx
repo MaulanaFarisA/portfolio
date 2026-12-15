@@ -104,8 +104,23 @@ export function PlayStory() {
       moveBy(event.key === "ArrowRight" ? 1 : -1);
     }
 
+    const grid = document.getElementById("setGrid");
+    function readStory(event: MouseEvent) {
+      if (!(event.target instanceof HTMLElement)) return;
+      const id = event.target.dataset.story;
+      const selected = STORY_ORDER.findIndex(item => item.id === id);
+      if (selected < 0) return;
+      setIndex(selected);
+      reader.current?.focus({ preventScroll: true });
+      reader.current?.scrollIntoView({ block: "start" });
+    }
+
+    grid?.addEventListener("click", readStory);
     document.addEventListener("keydown", onKeydown);
-    return () => document.removeEventListener("keydown", onKeydown);
+    return () => {
+      grid?.removeEventListener("click", readStory);
+      document.removeEventListener("keydown", onKeydown);
+    };
   }, []);
 
   // Realign only when a new story would start above the viewport or end below it.
@@ -133,7 +148,7 @@ export function PlayStory() {
   }
 
   return (
-    <article ref={reader} className="story" aria-labelledby="storyTitle" aria-roledescription="carousel">
+    <article id="storyReader" tabIndex={-1} ref={reader} className="story" aria-labelledby="storyTitle" aria-roledescription="carousel">
       <div className="story-nav" role="group" aria-label="Story navigation">
         <button className="btn ghost" type="button" id="storyPrev" aria-label="Previous story" onClick={() => moveBy(-1)}>
           ← Prev

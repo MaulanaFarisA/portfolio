@@ -16,6 +16,12 @@ const NAV_LINKS = [
 
 export function SiteNav() {
   const pathname = usePathname();
+  function currentPage(href: string) {
+    if (pathname === href) return 'page';
+    if (href === '/work' && pathname.startsWith('/work/')) return 'location';
+    return undefined;
+  }
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
@@ -65,12 +71,19 @@ export function SiteNav() {
     if (typeof document === 'undefined') return;
     if (!menuOpen) return;
 
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    const content = document.querySelectorAll<HTMLElement>('main, .site-footer');
+    content.forEach(element => { element.inert = true; });
     const bodyOverflow = document.body.style.overflow;
     const htmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
 
     return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
+      content.forEach(element => { element.inert = false; });
       // Restore verbatim; clearing to '' would discard another writer's value.
       document.body.style.overflow = bodyOverflow;
       document.documentElement.style.overflow = htmlOverflow;
@@ -112,7 +125,8 @@ export function SiteNav() {
                 <Link
                   href={href}
                   prefetch={false}
-                  className={`site-nav__link${pathname === href ? ' site-nav__link--active' : ''}`}
+                  aria-current={currentPage(href)}
+                  className={`site-nav__link${currentPage(href) ? ' site-nav__link--active' : ''}`}
                 >
                   {label}
                 </Link>
@@ -175,7 +189,8 @@ export function SiteNav() {
                 <Link
                   href={href}
                   prefetch={false}
-                  className={`site-nav__link${pathname === href ? ' site-nav__link--active' : ''}`}
+                  aria-current={currentPage(href)}
+                  className={`site-nav__link${currentPage(href) ? ' site-nav__link--active' : ''}`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {label}
@@ -191,6 +206,9 @@ export function SiteNav() {
             >
               HIRE ME
             </Link>
+            <a href="/resume.pdf" download className="neo-pixel-btn neo-pixel-btn--secondary">
+              Download CV ↓
+            </a>
           </div>
         </div>
       </header>

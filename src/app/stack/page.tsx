@@ -5,11 +5,11 @@ import { WindowCard } from "@/components/WindowCard";
 /** §8.2 Stack meta — title/description/canonical/OG/og:locale. */
 export const metadata: Metadata = {
   title: "Stack - Maulana Faris Al Ghifari",
-  description: "Computer Science student at UGM, building web products end-to-end.",
+  description: "The languages, frameworks and tools I use to build and run web apps, from TypeScript and Next.js to Supabase and Vitest.",
   alternates: { canonical: "https://maulana.app/stack" },
   openGraph: {
     title: "Stack - Maulana Faris Al Ghifari",
-    description: "Computer Science student at UGM, building web products end-to-end.",
+    description: "The languages, frameworks and tools I use to build and run web apps, from TypeScript and Next.js to Supabase and Vitest.",
     url: "https://maulana.app/stack",
     locale: "en_US",
     type: "website",
@@ -138,8 +138,12 @@ export default function Stack() {
   return (
     <div className="stack">
       <header className="page-head">
-        <p className="page-kicker">{"Web Developer"}</p>
+        <p className="page-kicker">Inside my toolkit</p>
         <h1 className="page-title">Stack</h1>
+        <p className="page-summary">
+          I use TypeScript to build Buku Tahu and Vitest to check the math. I mark tools I rely on
+          in shipped projects as “Production” and those I’m still learning as “Working”.
+        </p>
       </header>
 
       <div className="stack-grid" data-testid="stack-grid">

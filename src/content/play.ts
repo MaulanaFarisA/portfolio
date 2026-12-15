@@ -426,73 +426,73 @@ export interface StoryEntry {
 export const STORY_TEXT: Record<string, StoryEntry> = {
   event: {
     meta: "OmahTI UGM \u00B7 Dec 2025 - Present \u00B7 Steering Committee",
-    text: "Led Event Activation end-to-end for 13 programs in one term (incl. First Gathering, Inbound-Outbound, OmahTI Academy 2026, Webcraft & Data Royale, JOINTS UGM, Female's Day, Sertijab), serving as steering committee across all 13 from planning through execution.",
+    text: "A gathering for new members and a bootcamp for hundreds of students take very different kinds of planning. I led Event Activation at OmahTI and sat on the steering committee for all 13 programs, working with HR, PR, design and eight technical divisions from the first planning meeting to event day.",
     numbers: [["13", "Programs led"], ["107", "Members onboarded"], ["12", "Project teams"], ["300+", "Academy 2026"]],
   },
   bakti: {
     meta: "PT Bank Central Asia Tbk \u00B7 Nov 2025 - Dec 2026 \u00B7 Awardee, Tim Endurance",
-    text: "Selected as a Bakti BCA 2026 awardee from 700 students across 20 universities nationwide. With Tim Endurance (10 awardees), delivered a community service project in Wirobrajan, Yogyakarta: turning a tofu SME's liquid waste into liquid organic fertilizer, digitizing its bookkeeping, and boosting its digital presence. The project was covered by UGM's official news.",
+    text: "Ten of us on Team Endurance worked with a tofu producer in Wirobrajan as part of our Bakti BCA scholarship. We turned liquid waste into organic fertilizer, helped the shop get online and digitized its books. My part was Buku Tahu, the app the owner uses to record the day’s sales.",
     link: { href: "https://ugm.ac.id/id/berita/gandeng-pelaku-umkm-mahasiswa-ugm-sulap-limbah-tahu-jadi-pupuk-organik-cair/", label: "UGM News \u2192 Mahasiswa UGM sulap limbah tahu jadi pupuk organik cair" },
     numbers: [["700", "Students nationwide"], ["20", "Universities"], ["10", "Endurance members"], ["1", "UGM news feature"]],
   },
   kominfo: {
     meta: "Kominfo & Dinas Pariwisata Kulon Progo \u00B7 Aug 2026 - Present \u00B7 Intern (Team Leader)",
-    text: "Leading a 6-person student team rebuilding \"Pesona Kulon Progo\", the regency's tourism trip platform, both website and mobile app. Own the team's delivery: requirements analysis, workstream planning, and coordination with Kominfo Kulon Progo and Dinas Pariwisata Kulon Progo as government stakeholders.",
+    text: "When we started rebuilding Pesona Kulon Progo, our team had two products to plan and two government offices to work with. I lead our six-person team. I work with Kominfo and Dinas Pariwisata to turn their requirements into a plan for both the website and the app.",
     numbers: [["6", "Team members"], ["2", "Govt stakeholders"], ["2", "Deliverables"], ["1", "Platform"]],
   },
   pionir: {
     meta: "Pionir Gadjah Mada 2025 \u00B7 Mar 2025 - Aug 2025 \u00B7 Co-Facilitator",
-    text: "Co-facilitated a 49-student class through Pionir Gadjah Mada, UGM's week-long orientation for 10,000+ incoming students. Taught daily sessions, led group mentoring, and ran class operations end-to-end after completing 6 months of structured facilitation training.",
+    text: "More than 10,000 new students arrived for Pionir Gadjah Mada. For me, that enormous week came down to one class of 49. After six months of facilitator training, I co-led their daily sessions and small-group mentoring.",
     numbers: [["49", "Students co-led"], ["10K+", "Incoming students"], ["6", "Months training"], ["1", "Plenary group"]],
   },
   gdgoc: {
     meta: "Google Developer Group on Campus UGM \u00B7 Oct 2025 - Jun 2026 \u00B7 Core Team, Activation",
-    text: "Part of the Activation team behind GDGoC UGM's chapter events: study jams, workshops, and tech talks. 12+ events between Nov 2025 and Jun 2026, including the cybersecurity-focused Positive Hack Camp. Coordinated participant engagement and event operations with speakers and the GDG community.",
+    text: "At GDGoC UGM, I worked on the part of a tech talk that happens around the speaker. I coordinated with guests, helped participants get involved and kept sessions moving across more than a dozen events, including Positive Hack Camp.",
     numbers: [["12+", "Chapter events"], ["8", "Months active"], ["3", "Event formats"], ["1", "Positive Hack Camp"]],
   },
   malaka: {
     meta: "Malaka Project UGM \u00B7 Oct 2024 \u00B7 Crowd Control & Security",
-    text: "Crowd control and security staff for \"Malaka Goes To Campus\" at Grha Sabha Pramana, a national talk event. Managed crowd flow, access points, and on-site safety coordination for 2,000+ attendees.",
+    text: "At Malaka Goes To Campus, more than 2,000 people came to Grha Sabha Pramana for a talk. My view of the event was from the entrances, where I worked with the security team to manage access and keep the crowd moving.",
     numbers: [["2K+", "Attendees"], ["1", "National talk"], ["3", "Ops areas"], ["1", "Main venue"]],
   },
   external: {
     meta: "OmahTI UGM \u00B7 Jan 2025 - Dec 2025 \u00B7 Junior Staff, External Affairs",
-    text: "Handled external relations for OmahTI's 2024/2025 cabinet: secured media partners with the Business Manager division and organized cross-organizational activities like study visits, joint events, and external workshops. Also wrote MC scripts and supported on-stage coordination with Content & Design.",
+    text: "My work ranged from reaching out to media partners to writing scripts for the MC. In OmahTI’s External Affairs team, I helped organize study visits, joint events and workshops with other organizations.",
     numbers: [["12", "Months active"], ["3", "Cross-org formats"], ["4", "Content outputs"], ["1", "Cabinet term"]],
   },
   omahcyber: {
     meta: "OmahTI UGM \u00B7 Dec 2024 - Present \u00B7 Cybersecurity Staff (Junior to Senior)",
-    text: "Joined OmahTI's cybersecurity division as junior staff in Dec 2024 and earned a promotion to senior staff. Competed in CTF competitions, completed security training programs with the division, and now mentor junior staff on security fundamentals.",
+    text: "I joined OmahTI Cybersecurity as a junior in December 2024. I trained with the division and competed in capture-the-flag events. I’ve since become a senior, helping the next group of juniors work through the fundamentals.",
     numbers: [["2", "Years active"], ["1", "Promotion"], ["2", "CTF + training"]],
   },
   komatik: {
     meta: "KOMATIK UGM (Asgama) \u00B7 Dec 2024 - Dec 2025 \u00B7 Junior Staff",
-    text: "Member of KOMATIK UGM's cybersecurity division (Asgama, Aliansi Siber Gadjah Mada). Completed security training, joined CTF competitions, and reached the initial qualification round in GEMASTIK preparation with the team.",
+    text: "With Asgama, KOMATIK UGM’s cybersecurity team, I spent a year training and competing in capture-the-flag events. Our preparation for GEMASTIK took us to the first qualifying round.",
     numbers: [["1", "Year active"], ["1", "GEMASTIK round"], ["2", "Training + CTF"]],
   },
   academy25: {
     meta: "OmahTI Academy 2025 \u00B7 Mar 2025 - Jul 2025 \u00B7 Sub-coordinator of Activities",
-    text: "Sub-coordinator (Kegiatan) of OmahTI Academy 2025, OmahTI's public IT bootcamp. Coordinated program operations across mentors, participants, and divisions during the activity phase. The program reached 500+ cumulative participants and 20+ industry connections.",
+    text: "More than 500 people joined OmahTI Academy in 2025. As the activities sub-coordinator, I worked with mentors, participants and the teams behind the bootcamp to keep the program running from session to session.",
     numbers: [["500+", "Participants"], ["20+", "Industry links"], ["5", "Months run"], ["1", "Bootcamp"]],
   },
   academy26: {
     meta: "OmahTI Academy 2026 \u00B7 Jun 2026 - Aug 2026 \u00B7 Steering Committee",
-    text: "Steering committee for OmahTI Academy 2026: 300+ participants across a 5-week run (29 Jun - 2 Aug 2026). Oversaw classes, mentors, and day-to-day operations.",
+    text: "A year after helping run the daily activities, I came back to OmahTI Academy on the steering committee. This time I helped coordinate classes and mentors across a five-week program for more than 300 participants.",
     numbers: [["300+", "Participants"], ["5", "Weeks run"], ["1", "Bootcamp"], ["1", "Committee"]],
   },
   speaking: {
     meta: "Campus & Community \u00B7 2023 - Present \u00B7 Stages & MC",
-    text: "Public speaking across JOINTS UGM and community stages, plus MC scripts and on-stage coordination for OmahTI events.",
+    text: "I’ve worked on both sides of the microphone at campus events. I write MC scripts, coordinate with the crew and host sessions on stage, including at JOINTS UGM.",
     numbers: [["1", "JOINTS UGM"], ["2+", "Stage types"], ["1", "MC role"]],
   },
   community: {
     meta: "OmahTI UGM \u00B7 2024 - 2025 \u00B7 Inbound/Outbound with HR",
-    text: "Delivered the org-wide Inbound/Outbound onboarding with HR: 107 members onboarded into 12 project teams solving 6 real-world briefs.",
+    text: "At OmahTI’s Inbound and Outbound program, 107 new members had six real project briefs to tackle. I worked with HR to help them get started in 12 teams.",
     numbers: [["107", "Members onboarded"], ["12", "Project teams"], ["6", "Real-world briefs"], ["1", "Onboarding program"]],
   },
   cyber: {
     meta: "IndoCEISS \u00B7 Jun 2026 - Jul 2026 \u00B7 Courseware Co-Author",
-    text: "Co-authored two cybersecurity training modules (58 pages total) for IndoCEISS Certified Online Training 2026 under faculty advisor Dr. Kabul Kurniawan: an 11-page hands-on guide (offensive vs. defensive, CIA triad, phishing, malware analysis, pentest stages, forensics on TryHackMe / CyberDefenders / LetsDefend) and a 47-page advanced module (pentest methodology, SOC/SIEM, UU PDP/GDPR, AI in cybersecurity). Co-delivered the sessions to students and working professionals.",
+    text: "For IndoCEISS, I co-wrote two cybersecurity modules with guidance from Dr. Kabul Kurniawan. One was an 11-page hands-on guide. The other covered 47 pages of advanced topics, from security operations to data privacy. I also helped teach the material to students and working professionals.",
     numbers: [["2", "Modules"], ["58", "Pages total"], ["11", "Guide pages"], ["47", "Advanced pages"]],
   },
 };

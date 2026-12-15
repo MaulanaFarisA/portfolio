@@ -38,12 +38,12 @@ export default function Play() {
           <p className="kicker">Side Quests</p>
           <h1 className="pixel-title">The Deck</h1>
           <p className="lede">
-            Everyone has a hand. Here&apos;s mine, 14 cards from the parts of my
-            life that don&apos;t fit in a repo.
+            Fourteen moments from my life at UGM, from a room full of new students
+            to a tofu shop in Wirobrajan.
           </p>
           <div className="rule"></div>
 
-          <div className="deck-stage" id="deckStage" aria-label="Card deck stage"></div>
+          <div className="deck-stage" id="deckStage" role="group" aria-label="Card deck"></div>
 
           <div className="car-nav" id="carNav" hidden>
             <button
@@ -55,7 +55,7 @@ export default function Play() {
               &#8592;
             </button>
             <div className="car-dots" id="carDots"></div>
-            <span className="car-count" id="carCount">
+            <span className="car-count" id="carCount" aria-live="polite">
               1 / 14
             </span>
             <button
@@ -75,15 +75,16 @@ export default function Play() {
             <button className="btn ghost" id="resetBtn" type="button" hidden>
               RESET DECK
             </button>
+            <a href="#storyReader" className="btn ghost">Read stories ↓</a>
           </div>
           <p className="deck-hint" id="deckHint">
-            click the deck or press DRAW to deal
+            Select the deck to deal the cards.
           </p>
 
           <div className="meter">
             <span className="meter-lbl">Flipped</span>
-            <div className="pips-m" id="meter" aria-label="Cards flipped"></div>
-            <span className="count" id="meterCount">0/14</span>
+            <div className="pips-m" id="meter" aria-hidden="true"></div>
+            <span className="count" id="meterCount" role="status">0/14</span>
             <span id="fullSet">FULL SET!</span>
           </div>
 
@@ -129,7 +130,7 @@ export default function Play() {
               Common
             </span>
             <span className="hint">
-              click a card to inspect it, click again to flip, Esc to close
+              Select a card to inspect it. Select it again to flip it.
             </span>
           </div>
         </div>
@@ -141,8 +142,7 @@ export default function Play() {
           <p className="kicker">The Legendary One</p>
           <h2 className="pixel-title">Spotlight</h2>
           <p className="lede">
-            One card in the set is the headline act. Move your pointer over it,
-            then click to flip.
+            Thirteen programs in one term. Here’s the card behind my year with OmahTI.
           </p>
           <div className="rule"></div>
 
@@ -160,7 +160,7 @@ export default function Play() {
                 Committee
               </p>
               <p className="hint">
-                Move your pointer over the card to tilt it, then click to flip.
+                Flip the card to see the team.
               </p>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function Play() {
           <p className="kicker">Full Set</p>
           <h2 className="pixel-title">All 14 Cards</h2>
           <p className="lede">
-            The complete set as a grid. Click any card to flip it to its back.
+            Flip a card or go straight to its story.
           </p>
           <div className="rule"></div>
           <div className="set-grid" id="setGrid"></div>

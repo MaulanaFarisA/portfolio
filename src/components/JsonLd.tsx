@@ -79,7 +79,7 @@ export function creativeWorkJsonLd(project: Project): Record<string, unknown> {
     "@type": "CreativeWork",
     name: project.title,
     url: `${BASE}/work/${project.slug}`,
-    description: project.overview.slice(0, 155),
+    description: project.description,
     author: { "@type": "Person", name: "Maulana Faris Al Ghifari", url: `${BASE}/` },
   };
 }

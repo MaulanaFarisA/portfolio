@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const CONTACT_EMAIL = "maulanafarisalghifari@gmail.com";
 
 export function CopyEmailButton() {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -15,8 +15,10 @@ export function CopyEmailButton() {
   }, []);
 
   async function copyEmail() {
+    let copied = false;
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
+      copied = true;
     } catch {
       // Fallback for non-secure contexts / browsers without async clipboard
       const textarea = document.createElement("textarea");
@@ -25,27 +27,32 @@ export function CopyEmailButton() {
       textarea.style.position = "fixed";
       textarea.style.top = "-9999px";
       document.body.appendChild(textarea);
+      const previous = document.activeElement;
       textarea.select();
       try {
-        document.execCommand("copy");
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
       } finally {
-        document.body.removeChild(textarea);
+        textarea.remove();
+        if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
       }
     }
 
-    setCopied(true);
+    setStatus(copied ? "copied" : "failed");
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+    timerRef.current = window.setTimeout(() => setStatus("idle"), 4000);
   }
 
   return (
-    <button
-      type="button"
-      onClick={copyEmail}
-      aria-label={copied ? "Copied" : "Copy email address"}
-      className="neo-pixel-btn neo-pixel-btn--sm"
-    >
-      {copied ? "COPIED" : "COPY EMAIL"}
-    </button>
+    <>
+      <button type="button" onClick={copyEmail} className="neo-pixel-btn neo-pixel-btn--sm">
+        {status === "copied" ? "Copied" : "Copy email"}
+      </button>
+      <span role="status" className={status === "failed" ? "contact-note" : "sr-only"}>
+        {status === "copied" && "Email address copied."}
+        {status === "failed" && "Couldn’t copy. Select the email address and copy it manually."}
+      </span>
+    </>
   );
 }

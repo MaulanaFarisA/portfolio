@@ -34,18 +34,10 @@ const roles = [
   { label: "Public Speaking", icon: "M3 0h2v1H3zM3 1h2v3H3zM2 4h4v1H2zM3 5h2v1H3zM2 6h4v1H2z" },
   { label: "Cybersecurity", icon: "M3 0h2v1H3zM2 1h4v1H2zM2 2h4v1H2zM2 3h4v1H2zM3 4h2v1H3zM3 5h2v1H3z" },
   { label: "Team Lead", icon: "M1 1h2v2H1zM0 3h4v2H0zM5 1h2v1H5zM4 3h3v2H4z" },
-  { label: "Fun", icon: "M2 2h4v1H2zM1 3h6v2H1zM2 5h4v1H2zM3 3h1v1H3zM5 3h1v1H5z" },
 ] as const;
 
-/* Explicit allow-list, not the `featured` flag: Buku Tahu stays featured for /work,
-   and flipping that flag would also move it down the /work order. */
-const HOME_SLUGS = ["apecx-2026", "malpres-2025"] as const;
-
 export default function Home() {
-  const homeProjects = HOME_SLUGS.flatMap((slug) => {
-    const match = projects.find((project) => project.slug === slug);
-    return match ? [match] : [];
-  });
+  const homeProjects = projects.filter(project => project.featured).slice(0, 2);
 
   return (
     <div className="home">
@@ -64,15 +56,15 @@ export default function Home() {
             {"Maulana Faris Al Ghifari"}
           </h1>
           <p className="home-hero__subhead">
-            {"Computer Science student at UGM, building web products end-to-end."}
+            I study Computer Science at UGM. I like building things for the web and figuring out how they break.
           </p>
           <div className="home-hero__ctas">
             <Link href="/work" prefetch={false} className="neo-pixel-btn">
               View Work
             </Link>
-            <Link href="/contact" prefetch={false} className="neo-pixel-btn neo-pixel-btn--secondary">
-              Contact
-            </Link>
+            <a href="/resume.pdf" download className="neo-pixel-btn neo-pixel-btn--secondary">
+              Download CV ↓
+            </a>
           </div>
         </div>
       </section>
@@ -91,10 +83,10 @@ export default function Home() {
           </div>
           <div className="home-intro__body">
             <h2 id="home-intro-title" className="home-intro__title">
-              {"Hi, I'm Maulana Faris Al Ghifari."}
+              {"Hi, I’m Faris."}
             </h2>
             <p className="home-intro__text">
-              {"I build web products end-to-end, lead event teams at OmahTI UGM, and speak on stage. I care a lot about security, and I'm currently open to internships."}
+              {"I lead a team of six students rebuilding Kulon Progo’s tourism platform. I’m looking for an internship in software engineering, web development or cybersecurity."}
             </p>
           </div>
         </div>
@@ -117,7 +109,7 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── Selected work: an explicit two-project allow-list (see HOME_SLUGS) ── */}
+      {/* ── Selected work ── */}
       <section className="home-work" aria-labelledby="home-work-title">
         <div className="home-section-head">
           <h2 id="home-work-title" className="home-section-title">
@@ -139,7 +131,7 @@ export default function Home() {
             Pick a card
           </h2>
         </div>
-        <p className="home-explore__sub">Five ways in. Pick one.</p>
+        <p className="home-explore__sub">The stories behind my campus work are in Play.</p>
         <ul className="hand">
           <li className="hand__slot">
             <Link href="/work" prefetch={false} className="hand-card">
@@ -149,7 +141,7 @@ export default function Home() {
                   &rarr;
                 </span>
               </span>
-              <span className="hand-card__art">
+              <span className="hand-card__art" aria-hidden="true">
                 <span className="hand-work">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="hand-work__plate" src="/work/astar.jpg" alt="A Star Shop storefront" width={104} height={66} loading="lazy" decoding="async" />
@@ -178,9 +170,9 @@ export default function Home() {
                   &rarr;
                 </span>
               </span>
-              <span className="hand-card__art">
+              <span className="hand-card__art" aria-hidden="true">
                 <span className="hand-play">
-                  <span className="hand-play__vail">Unveil my story</span>
+                  <span className="hand-play__vail">Read my stories</span>
                   <span className="hand-play__deck">
                     <span className="hand-play__card">
                       <span className="hand-play__rank">07</span>
@@ -215,7 +207,7 @@ export default function Home() {
                   &rarr;
                 </span>
               </span>
-              <span className="hand-card__art">
+              <span className="hand-card__art" aria-hidden="true">
                 <span className="hand-stack">
                   <span className="hand-stack__bar">
                     <span className="hand-stack__dot hand-stack__dot--r" />
@@ -226,22 +218,18 @@ export default function Home() {
                     <span className="hand-stack__row">
                       <span className="hand-stack__row-dot" />
                       <span className="hand-stack__row-name">TypeScript</span>
-                      <span className="hand-stack__row-score">90</span>
                     </span>
                     <span className="hand-stack__row">
                       <span className="hand-stack__row-dot" />
                       <span className="hand-stack__row-name">React</span>
-                      <span className="hand-stack__row-score">88</span>
                     </span>
                     <span className="hand-stack__row">
                       <span className="hand-stack__row-dot" />
                       <span className="hand-stack__row-name">Postgres</span>
-                      <span className="hand-stack__row-score">74</span>
                     </span>
                     <span className="hand-stack__row">
                       <span className="hand-stack__row-dot" />
                       <span className="hand-stack__row-name">Docker</span>
-                      <span className="hand-stack__row-score">61</span>
                     </span>
                   </span>
                 </span>
@@ -260,7 +248,7 @@ export default function Home() {
                   &rarr;
                 </span>
               </span>
-              <span className="hand-card__art">
+              <span className="hand-card__art" aria-hidden="true">
                 <span className="hand-about">
                   <span className="hand-about__top">
                     <span className="hand-about__pic">
@@ -279,7 +267,7 @@ export default function Home() {
                     </span>
                     <span className="hand-about__stat">
                       <b>6</b>
-                      <span>led</span>
+                      <span>team size</span>
                     </span>
                     <span className="hand-about__stat">
                       <b>13</b>
@@ -302,12 +290,12 @@ export default function Home() {
                   &rarr;
                 </span>
               </span>
-              <span className="hand-card__art">
+              <span className="hand-card__art" aria-hidden="true">
                 <span className="hand-contact">
                   <span className="hand-contact__top" />
                   <span className="hand-contact__body">
                     <span className="hand-contact__addr">maulanafarisalghifari&#64;gmail.com</span>
-                    <span className="hand-contact__btn">Send</span>
+                    <span className="hand-contact__btn">Get in touch</span>
                   </span>
                 </span>
               </span>
@@ -319,12 +307,44 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* ── Bio (§6.5 placeholder copy slot) ────────────────────────── */}
+      {/* ── Bio ────────────────────────── */}
       <section className="home-bio" aria-labelledby="home-bio-title">
         <h2 id="home-bio-title" className="home-section-title">
           About
         </h2>
-        <p className="home-bio__text">{"I'm a Computer Science student at Universitas Gadjah Mada, Yogyakarta, building web products end-to-end and learning how to break them, too. I'm a Bakti BCA 2026 scholarship awardee, selected from 700 students across 20 universities. Over the past two years I've shipped production platforms: Buku Tahu, a bookkeeping app for tofu SMEs, and the Jemparingan QR scoring system, both live. I built core sections of the APECX 2026 platform and co-authored two cybersecurity training modules for IndoCEISS. As an intern at Kominfo Kulon Progo and Dinas Pariwisata Kulon Progo, I'm leading a 6-person team rebuilding the regency's tourism platform. Beyond code, I lead Event Activation at OmahTI UGM, running 13 programs in one term, coordinating across HR, PR, design, and all 8 technical divisions. My goal is to grow into an engineer who builds products that are user-centered and secure by design. Currently open to internships in software engineering, web development, and cybersecurity."}</p>
+        <div className="home-bio__text">
+          <p>
+            In my first semester at UGM, I joined OmahTI’s cybersecurity division.
+            I trained with the team and competed in capture-the-flag events.
+            These days, I’m one of the seniors helping new members get started.
+            I’ve also co-written two cybersecurity modules for IndoCEISS and
+            taught some of that material to students and working professionals.
+          </p>
+          <p>
+            I also lead Event Activation at OmahTI. My role looks a little
+            different at each of the 13 programs we’ve run. At JOINTS UGM,
+            I hosted sessions on stage. For our new members’ first project,
+            I worked with HR to bring 107 students together in 12 teams.
+          </p>
+          <p>
+            How do you show what each person actually did on a group project?
+            For one of my courses, I built TRACE. Teammates can share their work,
+            attach evidence and vouch for each other’s contributions. Each person
+            keeps their own records.
+          </p>
+          <p>
+            For my software engineering capstone, I had to learn how a hospital
+            claim works. My team and I built the OpenIMIS Learning Sandbox so
+            students could follow a simulated claim through the system and see
+            what happens behind each screen.
+          </p>
+          <p>
+            As a Bakti BCA scholarship recipient, I worked with a shop owner
+            in Wirobrajan on a community service project. The owner kept track
+            of sales and unpaid bills on paper and from memory. That’s how
+            Buku Tahu began.
+          </p>
+        </div>
         <Link href="/about" prefetch={false} className="home-section-link">
           More about me →
         </Link>
@@ -335,9 +355,9 @@ export default function Home() {
         <h2 id="home-contact-title" className="home-section-title">
           Get in touch
         </h2>
-        <p className="home-bio__text">{"maulanafarisalghifari@gmail.com"}</p>
+        <p className="home-bio__text">Have an internship in mind or a question about a project? I’d love to hear from you.</p>
         <Link href="/contact" prefetch={false} className="neo-pixel-btn">
-          Contact
+          Contact me →
         </Link>
       </section>
     </div>

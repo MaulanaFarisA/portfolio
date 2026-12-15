@@ -72,9 +72,9 @@ export function ProjectCard({ project, featured = false, className }: ProjectCar
         <span className="project-card__desc">{project.description}</span>
 
         <div className="project-card__meta">
-          <span className="project-card__year">{project.year}</span>
-          <span className="project-card__arrow" aria-hidden="true">
-            →
+          <span className="project-card__year">{project.year}{project.archived && " · Archived"}</span>
+          <span className="project-card__arrow">
+            View case study →
           </span>
         </div>
       </div>

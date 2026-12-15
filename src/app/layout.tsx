@@ -56,17 +56,6 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrains.variable} ${vt323.variable}`}
     >
       <head>
-        {/*
-          Manual font preloads (workaround): Next.js does not emit <link rel="preload">
-          for next/font on this toolchain (next-font-manifest.json is empty — vercel/next.js
-          #57008 / #62332). These are the latin `.p.woff2` faces for Inter, JetBrains Mono and
-          VT323. Filenames are CONTENT-HASHED: re-verify after any font config change (see
-          design.md §3.3 revision 2026-10-01). Only meaningful with display:"optional", so the
-          already-downloaded face is used without a post-paint swap.
-        */}
-        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/_next/static/media/e4af272ccee01ff0-s.p.woff2" />
-        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/_next/static/media/558ca1a6aa3cb55e-s.p.woff2" />
-        <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/_next/static/media/b7bd7951037de757-s.p.woff2" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

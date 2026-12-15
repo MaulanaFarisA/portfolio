@@ -104,7 +104,7 @@ export default function ContactPage() {
 
       <div className="contact-body">
         <p className="contact-intro">
-          Direct line is open. Email, copy the address, or find me on the grid.
+          I’m based in Yogyakarta, Indonesia (UTC+7), and open to internships. Tell me a little about your team and what you’re building.
         </p>
 
         <div className="contact-row">
@@ -130,6 +130,7 @@ export default function ContactPage() {
                   aria-label={`${label} (opens in a new tab)`}
                 >
                   <span className="contact-icon">{icon}</span>
+                  {label}
                   <span className="external-cue" aria-hidden="true">
                     {"\u2197"}
                   </span>
@@ -146,7 +147,7 @@ export default function ContactPage() {
             href="/resume.pdf"
             download="CV_Maulana Faris Al Ghifari.pdf"
           >
-            RESUME.PDF
+            Download CV ↓
           </a>
         </div>
       </div>

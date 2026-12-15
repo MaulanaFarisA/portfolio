@@ -3,9 +3,9 @@
  * verify-case-study.mjs — zero-dependency CDP probe for task 8: the case study
  * template (§6.4) at /work/[slug].
  *
- * Asserts: the 11-section content contract in order; optional sections
- * (Constraints, Reflection) safe when empty; gallery aspect-ratio locked;
- * stack + links sections present; §6.4 publish rule — unknown slug or a
+ * Asserts: intro and preview before the narrative; optional sections
+ * (Constraints, Reflection) safe when empty; sized gallery image;
+ * stack, links and archived projects; §6.4 publish rule — unknown slug or a
  * project with no Outcome → notFound() → HTTP 404.
  *
  * Lifecycle: pre-frees ports 3107/9230, spawns `next start` + Chrome DETACHED
@@ -40,8 +40,8 @@ const argValue = (flag, fallback) => {
 };
 const OUT_DIR = argValue("--out-dir", join(ROOT, "..", ".omo", "evidence"));
 
-const FULL = ["overview", "problem", "constraints", "role", "decision", "solution", "outcome", "reflection", "gallery", "stack", "links"];
-const OPTIONAL_SKIPPED = ["overview", "problem", "role", "decision", "solution", "outcome", "gallery", "stack", "links"];
+const FULL = ["problem", "constraints", "decision", "solution", "outcome", "reflection"];
+const OPTIONAL_SKIPPED = ["problem", "decision", "solution", "outcome"];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -180,7 +180,9 @@ async function httpStatus(path) {
 const READ_SECTIONS = `(() => {
   const article = document.querySelector('article.case-study') || document.querySelector('article');
   const sections = [...document.querySelectorAll('[data-case-section]')];
-  const fig = document.querySelector('.case-gallery__figure');
+  const image = document.querySelector('.case-gallery img');
+  const intro = document.querySelector('.case-intro');
+  const meta = document.querySelector('.case-meta');
   const h1 = document.querySelector('h1');
   return {
     hasArticle: !!article,
@@ -191,9 +193,16 @@ const READ_SECTIONS = `(() => {
       const h = s.querySelector('h2, h3');
       return h ? h.textContent.trim() : null;
     }),
-    galleryAspect: fig ? getComputedStyle(fig).aspectRatio : null,
+    introFirst: !!(intro?.textContent.trim() && meta?.textContent.trim() && image && sections.length &&
+      (intro.compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (image.compareDocumentPosition(sections[0]) & Node.DOCUMENT_POSITION_FOLLOWING)),
+    galleryReady: !!(image?.naturalWidth && image.alt.trim() && image.getAttribute('width') > 0 &&
+      image.getAttribute('height') > 0 && image.getAttribute('width') / image.getAttribute('height') === 1.6),
+    caption: document.querySelector('.case-gallery figcaption')?.textContent || '',
+    meta: meta?.textContent || '',
+    nextHref: document.querySelector('.case-next')?.getAttribute('href'),
     stackCount: document.querySelectorAll('.case-stack__item').length,
-    linkCount: document.querySelectorAll('.case-links__item').length,
+    linkCount: document.querySelectorAll('.case-study a[href^="https://"]').length,
     wordCount: article ? article.textContent.trim().split(/\\s+/).length : 0,
     backHref: document.querySelector('.case-back') ? document.querySelector('.case-back').getAttribute('href') : null,
   };
@@ -210,18 +219,16 @@ async function runCaseSuite(ws, computed) {
     full.h1Count === 1 && full.h1 === "Buku Tahu",
     JSON.stringify({ h1Count: full.h1Count, h1: full.h1 })
   );
-  assert("case-11-sections-in-order", full.order.join(",") === FULL.join(","), JSON.stringify({ got: full.order }));
+  assert("case-sections-in-order", full.order.join(",") === FULL.join(","), JSON.stringify({ got: full.order }));
   assert(
     "case-section-headings",
     full.headings.join("|") ===
-      "Overview|Problem|Constraints|Role|Key Decision|Solution|Outcome|Reflection|Gallery|Stack|Links",
+      "The challenge|Working within limits|A decision I made|What I built|How it went|What I took away",
     JSON.stringify(full.headings)
   );
-  assert(
-    "case-gallery-aspect-locked",
-    ["16 / 10", "16/10", "1.6"].includes(String(full.galleryAspect)),
-    "aspect-ratio=" + full.galleryAspect
-  );
+  assert("case-intro-preview-order", full.introFirst, JSON.stringify(full));
+  assert("case-gallery-loaded-and-sized", full.galleryReady, JSON.stringify(full));
+  assert("case-next-link", full.nextHref === "/work/apecx-2026", full.nextHref);
   assert("case-stack-items", full.stackCount >= 1, "stack items=" + full.stackCount);
   assert("case-links-present", full.linkCount >= 1, "link items=" + full.linkCount);
   assert("case-back-link", full.backHref === "/work", "back href=" + full.backHref);
@@ -241,6 +248,13 @@ async function runCaseSuite(ws, computed) {
     JSON.stringify(optional.order)
   );
   assert("case3-outcome-present", optional.order.includes("outcome"), JSON.stringify(optional.order));
+  await navigate(ws, BASE + "/work/malpres-2025", 1800);
+  const archive = await cdpEval(ws, READ_SECTIONS);
+  computed.archive = archive;
+  assert("archive-marked", archive.meta.includes("2025") && archive.meta.includes("Archived"), archive.meta);
+  assert("archive-preview", archive.galleryReady && archive.caption.includes("2025"), archive.caption);
+  assert("archive-no-external-link", archive.linkCount === 0, JSON.stringify(archive));
+  assert("archive-next-link", archive.nextHref === "/work/astar", archive.nextHref);
 }
 
 async function main() {

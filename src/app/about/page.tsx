@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 /**
  * About page (§6.5).
  *
- * Structure: avatar image + bio (single paragraph) + skill grid + timeline.
+ * Structure: avatar image + bio + skill grid + timeline.
  *
  * Skill chips are non-interactive text (no fake links). The timeline is a
  * semantic `<ol>` (§6.5 accessibility).
@@ -43,15 +43,15 @@ const skills = [
 const timeline = [
   {
     year: "2024",
-    text: "Started Computer Science at UGM. Won Data Royale DIKE 2024: 1st place (Round 1) and 2nd place overall.",
+    text: "Started studying Computer Science at UGM and joined OmahTI’s cybersecurity division. Placed first in the opening round of Data Royale DIKE and second overall.",
   },
   {
     year: "2025",
-    text: "Joined OmahTI UGM. Sub-coordinator of OmahTI Academy; co-built the Jemparingan QR scoring system.",
+    text: "Joined UGM’s Software Engineering and Data Research Lab. At OmahTI, I helped run the Academy and co-built a QR scoring system for Jemparingan, a form of traditional Javanese archery.",
   },
   {
     year: "2026",
-    text: "Bakti BCA 2026 awardee. Built core sections of the APECX 2026 platform; led Event Activation across 13 programs.",
+    text: "Received the Bakti BCA scholarship, built parts of the APECX competition site and led Event Activation at OmahTI across 13 programs.",
   },
   {
     year: "NOW",
@@ -83,7 +83,48 @@ export default function About() {
             {"Maulana Faris Al Ghifari"}
           </h2>
           <p className="about-bio__text" data-testid="about-bio">
-            {"I'm a Computer Science student at Universitas Gadjah Mada, Yogyakarta, building web products end-to-end and learning how to break them, too. I'm a Bakti BCA 2026 scholarship awardee, selected from 700 students across 20 universities. Over the past two years I've shipped production platforms: Buku Tahu, a bookkeeping app for tofu SMEs, and the Jemparingan QR scoring system, both live. I built core sections of the APECX 2026 platform and co-authored two cybersecurity training modules for IndoCEISS. As an intern at Kominfo Kulon Progo and Dinas Pariwisata Kulon Progo, I'm leading a 6-person team rebuilding the regency's tourism platform. Beyond code, I lead Event Activation at OmahTI UGM, running 13 programs in one term, coordinating across HR, PR, design, and all 8 technical divisions. My goal is to grow into an engineer who builds products that are user-centered and secure by design. Currently open to internships in software engineering, web development, and cybersecurity."}
+            I’m Faris. I study Computer Science at Universitas Gadjah Mada in
+            Yogyakarta. I joined OmahTI’s cybersecurity division in December 2024,
+            a few months into my first year. I’m still there.
+          </p>
+          <p className="about-bio__text">
+            As a junior, I trained with the team and competed in capture-the-flag
+            events. Now I help teach the fundamentals to new members. I’ve also
+            co-written two training modules for IndoCEISS, including a hands-on
+            guide. Writing that guide meant slowing down and explaining steps
+            I’d started taking for granted.
+          </p>
+          <p className="about-bio__text">
+            I’ve been part of OmahTI Academy twice. In 2025, I helped mentors
+            and participants get from one session to the next. A year later, as
+            Event Activation lead, I was on the steering committee figuring out
+            how to fit the classes and mentors into five weeks for over 300 people.
+          </p>
+          <p className="about-bio__text">
+            In May 2026, I connected our team’s Single-System Web App to Supabase
+            and set up the environment for our store’s APIs. A few months later,
+            I tried a different approach to storing data in TRACE. Each teammate
+            keeps their project contributions in a personal data store called a
+            Solid Pod and chooses who can see them.
+          </p>
+          <p className="about-bio__text">
+            My capstone at UGM’s RPLD/SENADA lab took me into health informatics.
+            We built 19 screens for the OpenIMIS Learning Sandbox, including
+            simulations of Mobile JKN and P-Care. I also wrote a Python tool
+            to flag unusual claims for review.
+          </p>
+          <p className="about-bio__text">
+            In 2026, our Bakti BCA scholarship team worked with a tofu producer
+            in Wirobrajan on a community service project. My part was the
+            bookkeeping app, Buku Tahu. A board of tofu makes 169 pieces, and
+            a pack holds ten. If someone buys a board and a few loose pieces,
+            the owner can enter exactly that and let the app do the math.
+          </p>
+          <p className="about-bio__text">
+            Today I’m interning with Kominfo and Dinas Pariwisata in Kulon Progo.
+            I lead a team of six rebuilding the region’s tourism website and app.
+            Right now, we’re looking at how people use the existing platform
+            and working with both offices to decide what needs to change.
           </p>
         </WindowCard>
       </section>
@@ -128,7 +169,7 @@ export default function About() {
       <StoryPanel
         scene="terminal"
         label="Where it happens"
-        caption="My favorite corner of the house: one glowing screen, unlimited coffee, and ideas slowly turning into things that actually run."
+        caption="This is my corner of the house. There’s usually coffee next to the keyboard and a project open on the screen."
       />
 
       {/* ── Status footnote ─────────────────────────────────────────── */}

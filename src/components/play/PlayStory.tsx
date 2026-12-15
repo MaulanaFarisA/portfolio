@@ -1,18 +1,7 @@
 "use client";
 
-/**
- * PlayStory — story pages for all 14 cards.
- *
- * PREV / NEXT walks serial order 001 -> 014 (wraps around); arrow keys work
- * while the story section is in view. Renders badge, title, meta, pixel
- * scene, 3-slot photo strip, story text, optional link, and number boxes.
- *
- * Photos live in public/play/ and are referenced as /play/<id>.jpg; the
- * per-photo object-position keeps faces centred (values measured and tuned
- * in the sandbox).
- */
-
-import { useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import {
   ICONS,
   STORY_CAPTIONS,
@@ -23,124 +12,204 @@ import {
   tierColor,
 } from "@/content/play";
 
+const total = STORY_ORDER.length;
+const totalLabel = String(total).padStart(3, "0");
+
+function wrap(index: number) {
+  return ((index % total) + total) % total;
+}
+
+function StoryPhotos({ id, name }: { id: string; name: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState<string>();
+  const [failed, setFailed] = useState<string[]>([]);
+  const photos = STORY_CAPTIONS.map((_, i) => i ? `${id}-${i + 1}` : id)
+    .filter(file => file in STORY_POS && !failed.includes(file));
+
+  if (!photos.length) return null;
+
+  return (
+    <>
+      <div className="story-photos" id="storyPhotos">
+        {photos.map((file, index) => (
+          <button
+            type="button"
+            key={file}
+            aria-label={`Enlarge photo ${index + 1} of ${photos.length} · ${name}`}
+            aria-haspopup="dialog"
+            onClick={() => {
+              setExpanded(file);
+              dialog.current?.showModal();
+            }}
+          >
+            <Image
+              src={`/play/${file}.jpg`}
+              alt=""
+              fill
+              unoptimized
+              style={{ objectPosition: STORY_POS[file] }}
+              onError={() => setFailed(previous => [...previous, file])}
+            />
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        className="story-viewer"
+        onClose={() => setExpanded(undefined)}
+        aria-label={name}
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <button type="button" className="btn ghost" onClick={() => dialog.current?.close()}>
+          Close ×
+        </button>
+        {expanded && (
+          <Image src={`/play/${expanded}.jpg`} alt={name} width={1600} height={1200} unoptimized />
+        )}
+      </dialog>
+    </>
+  );
+}
+
 export function PlayStory() {
+  const [index, setIndex] = useState(0);
+  const reader = useRef<HTMLElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const navigating = useRef(false);
+  const card = STORY_ORDER[index];
+  const story = STORY_TEXT[card.id];
+
+  function moveBy(step: number) {
+    navigating.current = true;
+    setIndex(current => wrap(current + step));
+  }
+
   useEffect(() => {
-    const badge = document.getElementById("storyBadge");
-    const title = document.getElementById("storyTitle");
-    const meta = document.getElementById("storyMeta");
-    const text = document.getElementById("storyText");
-    const linkEl = document.getElementById("storyLink");
-    const scene = document.getElementById("storyScene");
-    const photos = document.getElementById("storyPhotos");
-    const numbers = document.getElementById("storyNumbers");
-    const count = document.getElementById("storyCount");
-    const prevBtn = document.getElementById("storyPrev");
-    const nextBtn = document.getElementById("storyNext");
-    const section = document.getElementById("storySection");
-    if (!badge || !title || !meta || !text || !linkEl || !scene || !photos || !numbers || !count || !prevBtn || !nextBtn || !section) {
-      return;
+    const query = new URLSearchParams(window.location.search);
+    const initial = parseInt(query.get("story") || "0", 10);
+    if (Number.isFinite(initial)) setIndex(wrap(initial));
+
+    function onKeydown(event: KeyboardEvent) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+      if (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable], dialog")) return;
+
+      const bounds = reader.current?.getBoundingClientRect();
+      if (!bounds) return;
+      const visible = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
+      if (visible < Math.min(bounds.height, window.innerHeight) * 0.4) return;
+      event.preventDefault();
+      moveBy(event.key === "ArrowRight" ? 1 : -1);
     }
 
-    function svgFromGrid(rows: string[], c1?: string, c2?: string): string {
-      const h = rows.length;
-      const w = rows[0].length;
-      let rects = "";
-      for (let y = 0; y < h; y++) {
-        const row = rows[y];
-        let x = 0;
-        while (x < row.length) {
-          const ch = row[x];
-          if (ch === ".") { x++; continue; }
-          let runEnd = x + 1;
-          while (runEnd < row.length && row[runEnd] === ch) runEnd++;
-          const isAcc = ch === "2";
-          const fill = isAcc ? (c2 || "var(--t2)") : (c1 || "var(--tier)");
-          const cls = isAcc ? ' class="acc"' : "";
-          rects += '<rect x="' + x + '" y="' + y + '" width="' + (runEnd - x) + '" height="1" fill="' + fill + '"' + cls + "/>";
-          x = runEnd;
-        }
-      }
-      return '<svg viewBox="0 0 ' + w + " " + h + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + rects + "</svg>";
-    }
-
-    let storyIdx = 0;
-
-    function storyPhotoStrip(id: string) {
-      let html = "";
-      STORY_CAPTIONS.forEach((cap, i) => {
-        const file = id + (i === 0 ? "" : "-" + (i + 1)) + ".jpg";
-        const src = "/play/" + file;
-        const pos = STORY_POS[file.replace(".jpg", "")] || "50% 50%";
-        html +=
-          '<div class="slot"><div class="ph-box">' +
-          '<img src="' + src + '" alt="" loading="lazy" decoding="async" style="object-position:' + pos + '" ' +
-          "onerror=\"this.parentElement.classList.add('no-photo'); this.remove();\" />" +
-          '<span class="ph-ph">' + file.toUpperCase() + "</span>" +
-          "</div>" +
-          '<div class="cap">' + cap + " &middot; " + file + "</div></div>";
-      });
-      photos!.innerHTML = html;
-    }
-
-    function renderStory(i: number) {
-      const len = STORY_ORDER.length;
-      storyIdx = ((i % len) + len) % len;
-      const card = STORY_ORDER[storyIdx];
-      const s = STORY_TEXT[card.id] || { meta: card.org, text: card.sub, numbers: [] };
-
-      badge!.innerHTML = TIER_LABEL[card.tier] + " &middot; No. " + card.serial + "/014";
-      title!.textContent = card.name;
-      meta!.textContent = s.meta;
-      text!.textContent = s.text;
-
-      if (s.link) {
-        linkEl!.hidden = false;
-        linkEl!.innerHTML =
-          '<a class="story-link" href="' + s.link.href + '" target="_blank" rel="noopener">' + s.link.label + "</a>";
-      } else {
-        linkEl!.hidden = true;
-        linkEl!.innerHTML = "";
-      }
-
-      scene!.style.setProperty("--scene-fill", tierColor(card.tier));
-      scene!.innerHTML = svgFromGrid(ICONS[card.icon], "var(--amber)", "var(--t2)");
-
-      let nh = "";
-      s.numbers.forEach((n) => {
-        nh += '<div class="num-box"><div class="n">' + n[0] + '</div><div class="k">' + n[1] + "</div></div>";
-      });
-      numbers!.innerHTML = nh;
-
-      storyPhotoStrip(card.id);
-      count!.textContent = card.serial + " / 014";
-    }
-
-    function onPrev() { renderStory(storyIdx - 1); }
-    function onNext() { renderStory(storyIdx + 1); }
-
-    function onKeydown(e: KeyboardEvent) {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const r = section!.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.4) {
-        renderStory(storyIdx + (e.key === "ArrowRight" ? 1 : -1));
-      }
-    }
-
-    prevBtn.addEventListener("click", onPrev);
-    nextBtn.addEventListener("click", onNext);
     document.addEventListener("keydown", onKeydown);
-
-    /* test affordance: ?story=N opens story N (0-based) directly */
-    const qp = new URLSearchParams(window.location.search);
-    const storyQ = parseInt(qp.get("story") || "0", 10);
-    renderStory(isNaN(storyQ) ? 0 : storyQ);
-
-    return () => {
-      prevBtn.removeEventListener("click", onPrev);
-      nextBtn.removeEventListener("click", onNext);
-      document.removeEventListener("keydown", onKeydown);
-    };
+    return () => document.removeEventListener("keydown", onKeydown);
   }, []);
 
-  return null;
+  // Realign only when a new story would start above the viewport or end below it.
+  useLayoutEffect(() => {
+    const element = reader.current;
+    if (!navigating.current || !element) return;
+    navigating.current = false;
+    const bounds = element.getBoundingClientRect();
+    const top = parseFloat(getComputedStyle(element).scrollMarginTop);
+    if (bounds.top < top || bounds.bottom > window.innerHeight) {
+      element.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [index]);
+
+  function onSwipe(event: TouchEvent) {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      moveBy(dx < 0 ? 1 : -1);
+    }
+  }
+
+  return (
+    <article ref={reader} className="story" aria-labelledby="storyTitle" aria-roledescription="carousel">
+      <div className="story-nav" role="group" aria-label="Story navigation">
+        <button className="btn ghost" type="button" id="storyPrev" aria-label="Previous story" onClick={() => moveBy(-1)}>
+          ← Prev
+        </button>
+        <label className="story-picker">
+          <span id="storyCount" aria-hidden="true">{card.serial} / {totalLabel} ▾</span>
+          <select
+            aria-label="Jump to story"
+            value={index}
+            onChange={event => {
+              navigating.current = true;
+              setIndex(Number(event.target.value));
+            }}
+          >
+            {STORY_ORDER.map((item, i) => (
+              <option key={item.id} value={i}>{item.serial} · {item.name}</option>
+            ))}
+          </select>
+        </label>
+        <button className="btn" type="button" id="storyNext" aria-label="Next story" onClick={() => moveBy(1)}>
+          Next →
+        </button>
+        <div className="story-progress" aria-hidden="true">
+          {STORY_ORDER.map((item, i) => <span key={item.id} className={i === index ? "current" : undefined} />)}
+        </div>
+      </div>
+
+      <div
+        className="story-body"
+        onTouchStart={event => {
+          const first = event.touches[0];
+          touch.current = event.touches.length === 1 && !reader.current?.querySelector("dialog[open]")
+            ? { x: first.clientX, y: first.clientY }
+            : null;
+        }}
+        onTouchCancel={() => { touch.current = null; }}
+        onTouchEnd={onSwipe}
+      >
+        <header className="story-header">
+          <svg className="story-scene" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
+            {ICONS[card.icon].map((row, y) => Array.from(row, (pixel, x) => pixel !== "." && (
+              <rect key={x} x={x} y={y} width="1" height="1" fill={pixel === "2" ? "var(--t2)" : tierColor(card.tier)} />
+            )))}
+          </svg>
+          <h3 className="pixel" id="storyTitle" aria-live="polite" aria-atomic="true">
+            <span className="sr-only">Story {index + 1} of {total}. </span>{card.name}
+          </h3>
+          <span className="story-tier">{TIER_LABEL[card.tier]}</span>
+          <p className="story-meta">{story.meta}</p>
+        </header>
+
+        <StoryPhotos key={card.id} id={card.id} name={card.name} />
+
+        <div className="story-details">
+          <div>
+            <h4>The Story</h4>
+            <p id="storyText">{story.text}</p>
+            {story.link && (
+              <a className="story-link" href={story.link.href} target="_blank" rel="noopener">
+                {story.link.label}
+              </a>
+            )}
+          </div>
+          <div>
+            <h4>By the numbers</h4>
+            <dl className="numbers" id="storyNumbers">
+              {story.numbers.map(([value, label]) => (
+                <div className="num-box" key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
 }

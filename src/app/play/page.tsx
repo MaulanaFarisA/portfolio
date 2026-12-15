@@ -8,10 +8,10 @@ import "./play.css";
  * /play — collectible card deck page.
  *
  * Ported from the approved sandbox (.omo/scratch/play-mockup.html).
- * The page is a server component rendering the static section markup; the
+ * The page is a server component rendering the section markup; the
  * interactive behaviour lives in two client components:
  *   - PlayDeck  : deck stack/deal/focus/flip, meter, spotlight tilt, set grid
- *   - PlayStory : story pages with PREV / NEXT + arrow-key navigation
+ *   - PlayStory : interactive story reader and photo viewer
  */
 export const metadata: Metadata = {
   title: "Play - Maulana Faris Al Ghifari",
@@ -167,90 +167,13 @@ export default function Play() {
         </div>
       </section>
 
-      {/* ===== 3. STORY PAGE PREVIEW ===== */}
-      <section id="storySection">
+      <section id="storySection" aria-labelledby="storyHeading">
         <div className="wrap">
-          <p className="kicker">Story Page Preview</p>
-          <h2 className="pixel-title">The Story</h2>
-          <p className="lede">
-            Every card opens into a full story page. PREV / NEXT walks all 14.
-          </p>
-          <div className="rule"></div>
-
-          <div className="story">
-            <div className="story-topbar">
-              <a className="backlink" href="#deckSection" style={{ textDecoration: "none" }}>
-                &larr; back to deck
-              </a>
-              <span className="sep">/</span>
-              <span className="badge" id="storyBadge">
-                &#9733; LEGENDARY &middot; No. 001/014
-              </span>
-            </div>
-            <div className="story-body">
-              <h1 className="pixel" id="storyTitle">
-                Event Activation Lead
-              </h1>
-              <p className="story-meta" id="storyMeta">
-                OmahTI UGM &middot; Dec 2025 - Present &middot; Steering
-                Committee
-              </p>
-
-              <div
-                className="story-scene"
-                id="storyScene"
-                aria-label="Pixel stage scene"
-              ></div>
-
-              <div
-                className="story-photos"
-                id="storyPhotos"
-                aria-label="Activity photos"
-              ></div>
-
-              <h3>The Story</h3>
-              <p id="storyText">
-                Led Event Activation end-to-end for 13 programs in one term
-                (incl. First Gathering, Inbound-Outbound, OmahTI Academy 2026,
-                Webcraft &amp; Data Royale, JOINTS UGM, Female&apos;s Day,
-                Sertijab), serving as steering committee across all 13 from
-                planning through execution.
-              </p>
-              <p id="storyLink" style={{ marginTop: 10 }} hidden></p>
-
-              <h3 style={{ marginTop: 26 }}>By The Numbers</h3>
-              <div className="numbers" id="storyNumbers">
-                <div className="num-box">
-                  <div className="n">13</div>
-                  <div className="k">Programs led</div>
-                </div>
-                <div className="num-box">
-                  <div className="n">107</div>
-                  <div className="k">Members onboarded</div>
-                </div>
-                <div className="num-box">
-                  <div className="n">12</div>
-                  <div className="k">Project teams</div>
-                </div>
-                <div className="num-box">
-                  <div className="n">300+</div>
-                  <div className="k">Academy 2026</div>
-                </div>
-              </div>
-
-              <div className="story-nav">
-                <button className="btn ghost" type="button" id="storyPrev">
-                  &#8592; PREV
-                </button>
-                <button className="btn ghost" type="button" id="storyNext">
-                  NEXT &#8594;
-                </button>
-                <span className="story-count" id="storyCount">
-                  001 / 014
-                </span>
-              </div>
-            </div>
+          <div className="story-heading">
+            <h2 className="pixel-title" id="storyHeading">The Story</h2>
+            <a href="#deckSection" className="backlink">&larr; Back to deck</a>
           </div>
+          <PlayStory />
         </div>
       </section>
 
@@ -268,7 +191,6 @@ export default function Play() {
       </section>
 
       <PlayDeck />
-      <PlayStory />
     </div>
   );
 }

@@ -700,7 +700,9 @@ export function PlayDeck() {
 
     function onKeydown(e: KeyboardEvent) {
       if (e.key === "Escape" || e.key === "Esc") closeFocus();
-      if (!isCarousel() || focusedCard) return;
+      if (!isCarousel() || focusedCard || e.defaultPrevented) return;
+      const bounds = deckStage!.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
       if (e.key === "ArrowRight") { e.preventDefault(); carouselGo(carouselIdx + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); carouselGo(carouselIdx - 1); }
     }
